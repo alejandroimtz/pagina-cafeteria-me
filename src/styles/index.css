@@ -81,12 +81,14 @@
 [data-theme='dark'] {
   color-scheme: dark; /* barras de desplazamiento y controles nativos en oscuro */
 
+  /* En oscuro, "más arriba" = más claro (como si le llegara más luz):
+     página → banda → tarjeta → tarjeta elevada, en escalones parejos */
   --color-page: #1a110e;
-  --color-page-alt: #221612;
-  --color-surface: #251915;
-  --color-surface-raised: #2c1e19;
-  --color-muted: #3a2822;
-  --color-line: #533a31;
+  --color-page-alt: #2a1b16; /* con /60 sobre page da ≈ #241713 */
+  --color-surface: #2e201a;
+  --color-surface-raised: #33241d;
+  --color-muted: #3f2c25;
+  --color-line: #5a4137;
 
   --color-ink: #f1e4c9; /* crema un poco más apagada que #fbf3e1: deslumbra menos */
   --color-heading: #f2bfa3; /* el borgoña sobre negro no se lee: un terracota claro */
