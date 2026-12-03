@@ -2,12 +2,12 @@ import { Footer } from './components/layout/Footer'
 import { Header } from './components/layout/Header'
 import { SkipLink } from './components/layout/SkipLink'
 import { About } from './sections/About'
+import { Gallery } from './sections/Gallery'
 import { Hero } from './sections/Hero'
 import { Menu } from './sections/Menu'
 
 // Secciones de relleno TEMPORALES: se reemplazan una por una en la fase 3.
 const placeholderSections = [
-  { id: 'galeria', title: 'Galería' },
   { id: 'ubicacion', title: 'Ubicación' },
   { id: 'contacto', title: 'Contacto' },
 ]
@@ -22,6 +22,7 @@ function App() {
         <Hero />
         <Menu />
         <About />
+        <Gallery />
         {placeholderSections.map((section) => (
           <section
             key={section.id}

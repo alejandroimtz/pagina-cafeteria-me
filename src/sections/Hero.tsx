@@ -1,12 +1,10 @@
 import { ButtonLink } from '../components/ui/ButtonLink'
-import { LogoMark } from '../components/ui/LogoMark'
 import { business } from '../data/business'
 import { formatTime } from '../lib/format'
+import { imageSrcSet, imageUrl } from '../lib/images'
 import { buildWhatsAppUrl, ORDER_MESSAGE } from '../lib/whatsapp'
 
-// PENDIENTE: cuando tengamos la foto optimizada, reemplaza esta línea por:
-// import heroImage from '../assets/images/hero.webp'
-const heroImage: string | null = null
+const HERO_IMAGE = 'entrada' // generada por `npm run images`
 
 export function Hero() {
   const { hours } = business
@@ -59,31 +57,22 @@ export function Hero() {
         <figure className="mx-auto w-full max-w-sm md:max-w-md">
           {/* Marco: passe-partout crema + sombra de cuadro colgado */}
           <div className="bg-cream-ivory p-3 shadow-frame ring-1 ring-cream-dark md:p-4">
-            {heroImage ? (
-              <img
-                src={heroImage}
-                alt="Interior de Mientras Espero con su decoración vintage, pinturas y piezas de teatro"
-                width={800}
-                height={1000}
-                fetchPriority="high"
-                className="aspect-4/5 w-full object-cover"
-              />
-            ) : (
-              <div
-                aria-hidden="true"
-                className="flex aspect-4/5 w-full flex-col items-center justify-center gap-4 bg-burgundy text-cream"
-              >
-                <LogoMark className="w-3/5" />
-                <span className="text-xs tracking-[0.2em] text-cream-dark uppercase">
-                  Foto del local pendiente
-                </span>
-              </div>
-            )}
+            {/* Imagen principal: SIN loading="lazy" y con prioridad alta (es el LCP) */}
+            <img
+              src={imageUrl(HERO_IMAGE, 960)}
+              srcSet={imageSrcSet(HERO_IMAGE)}
+              sizes="(min-width: 768px) 420px, 90vw"
+              alt="Entrada de Mientras Espero: pasillo de paredes rojas con plantas, lámpara de globos, una pintura de rostros y un arco al fondo"
+              width={960}
+              height={1280}
+              fetchPriority="high"
+              className="aspect-3/4 w-full bg-burgundy object-cover"
+            />
           </div>
 
           {/* Ficha de museo */}
           <figcaption className="mt-4 border-l-2 border-wine pl-3 text-sm">
-            <span className="font-display italic">Sala principal</span>
+            <span className="font-display italic">La entrada</span>
             <span className="block text-burgundy-dark/80">
               {business.address.street}, {business.address.city}
             </span>
