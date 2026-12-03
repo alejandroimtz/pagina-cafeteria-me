@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { business } from '../../data/business'
 import { buildWhatsAppUrl, ORDER_MESSAGE } from '../../lib/whatsapp'
 import { LogoMark } from '../ui/LogoMark'
+import { ThemeToggle } from '../ui/ThemeToggle'
 
 const navLinks = [
   { href: '#menu', label: 'Menú' },
@@ -61,41 +62,46 @@ export function Header() {
           </ul>
         </nav>
 
-        <a
-          href={orderUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hidden min-h-11 items-center rounded-full bg-action px-5 text-sm font-medium text-on-action transition-colors hover:bg-action-hover md:inline-flex"
-        >
-          Pedir por WhatsApp
-          <span className="sr-only"> (se abre en una pestaña nueva)</span>
-        </a>
+        {/* Acciones: tema (siempre visible), WhatsApp (escritorio) y hamburguesa (móvil) */}
+        <div className="flex items-center gap-1 md:gap-3">
+          <ThemeToggle />
 
-        {/* Botón hamburguesa (solo móvil) */}
-        <button
-          type="button"
-          onClick={() => setIsOpen((open) => !open)}
-          aria-expanded={isOpen}
-          aria-controls="mobile-menu"
-          aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
-          className="inline-flex size-11 items-center justify-center rounded-full text-heading md:hidden"
-        >
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            className="size-6"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
+          <a
+            href={orderUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden min-h-11 items-center rounded-full bg-action px-5 text-sm font-medium text-on-action transition-colors hover:bg-action-hover md:inline-flex"
           >
-            {isOpen ? (
-              <path d="M6 6l12 12M18 6L6 18" />
-            ) : (
-              <path d="M4 7h16M4 12h16M4 17h16" />
-            )}
-          </svg>
-        </button>
+            Pedir por WhatsApp
+            <span className="sr-only"> (se abre en una pestaña nueva)</span>
+          </a>
+
+          {/* Botón hamburguesa (solo móvil) */}
+          <button
+            type="button"
+            onClick={() => setIsOpen((open) => !open)}
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+            aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
+            className="inline-flex size-11 items-center justify-center rounded-full text-heading md:hidden"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="size-6"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            >
+              {isOpen ? (
+                <path d="M6 6l12 12M18 6L6 18" />
+              ) : (
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              )}
+            </svg>
+          </button>
+        </div>
       </div>
 
       {/* Menú móvil: siempre existe en el HTML, pero oculto con `hidden` cuando está cerrado */}

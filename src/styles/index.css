@@ -144,6 +144,14 @@
     text-wrap: balance; /* reparte el título en líneas parejas */
   }
 
+  /* Manita al pasar el puntero por cualquier botón. Tailwind 4 dejó de ponerla por
+     defecto (usa la flecha, como los botones del sistema operativo); los enlaces <a>
+     sí la tienen siempre. La ponemos en todos los botones para que se sientan "clicables". */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
   /* Anillo de foco visible SOLO al navegar con teclado */
   :focus-visible {
     outline: 3px solid var(--color-accent);
@@ -167,6 +175,13 @@
   }
 }
 
+/* Fundido al cambiar de tema (View Transitions API). El navegador crea estos
+   pseudo-elementos: ::view-transition-old = "foto" de antes, -new = la de después. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -174,5 +189,12 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  /* "*" no alcanza a los pseudo-elementos de las View Transitions: se apagan aparte */
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

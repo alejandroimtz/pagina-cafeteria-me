@@ -1,8 +1,35 @@
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
+import { createHash } from 'node:crypto'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
-import { SECURITY_HEADERS, toHeadersFile } from './security-headers.ts'
+import { buildSecurityHeaders, toHeadersFile } from './security-headers.ts'
 import { HERO_IMAGE, IMAGE_WIDTHS } from './src/config/images.ts'
+import { THEME_INIT_SCRIPT } from './src/config/theme.ts'
+
+/**
+ * Hash SHA-256 (en base64) de un script en línea: su "huella digital".
+ * La CSP permite ese script solo si su texto produce EXACTAMENTE esta huella:
+ * si alguien le cambia un solo carácter, el navegador lo bloquea.
+ */
+const sha256 = (code: string) => createHash('sha256').update(code, 'utf8').digest('base64')
+
+// Las cabeceras se arman UNA vez, con el hash del script del tema, y se usan en preview y en _headers
+const securityHeaders = buildSecurityHeaders({ scriptHashes: [sha256(THEME_INIT_SCRIPT)] })
+
+/**
+ * Plugin propio: inserta el script anti-parpadeo del tema al INICIO del <head>.
+ * Al inicio porque un script normal espera a que carguen las hojas de estilo que
+ * estén ANTES que él; poniéndolo primero, corre de inmediato y el tema ya está listo
+ * cuando el CSS pinta la página. Corre también en dev (sin parpadeo mientras desarrollas).
+ */
+function themeInitScript(): Plugin {
+  return {
+    name: 'mientras-espero:theme-init',
+    transformIndexHtml() {
+      return [{ tag: 'script', children: THEME_INIT_SCRIPT, injectTo: 'head-prepend' }]
+    },
+  }
+}
 
 /** Plugin propio: genera dist/_headers con las cabeceras de seguridad para el hosting. */
 function securityHeadersFile(): Plugin {
@@ -10,7 +37,7 @@ function securityHeadersFile(): Plugin {
     name: 'mientras-espero:security-headers',
     apply: 'build',
     generateBundle() {
-      this.emitFile({ type: 'asset', fileName: '_headers', source: toHeadersFile() })
+      this.emitFile({ type: 'asset', fileName: '_headers', source: toHeadersFile(securityHeaders) })
     },
   }
 }
@@ -120,8 +147,15 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
-    plugins: [react(), tailwindcss(), seoFiles(siteUrl), preloadHeroImage(), securityHeadersFile()],
+    plugins: [
+      react(),
+      tailwindcss(),
+      themeInitScript(),
+      seoFiles(siteUrl),
+      preloadHeroImage(),
+      securityHeadersFile(),
+    ],
     // `npm run preview` manda las MISMAS cabeceras que producción: así se prueban en local
-    preview: { headers: SECURITY_HEADERS },
+    preview: { headers: securityHeaders },
   }
 })
