@@ -1,9 +1,11 @@
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { createHash } from 'node:crypto'
+import { resolve } from 'node:path'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import { buildSecurityHeaders, toHeadersFile } from './security-headers.ts'
 import { HERO_IMAGE, IMAGE_WIDTHS } from './src/config/images.ts'
+import { PAGES } from './src/config/site.ts'
 import { THEME_INIT_SCRIPT } from './src/config/theme.ts'
 
 /**
@@ -27,6 +29,30 @@ function themeInitScript(): Plugin {
     name: 'mientras-espero:theme-init',
     transformIndexHtml() {
       return [{ tag: 'script', children: THEME_INIT_SCRIPT, injectTo: 'head-prepend' }]
+    },
+  }
+}
+
+/**
+ * Plugin propio (solo `npm run preview`): redirige /foro → /foro/ con un 301,
+ * como hacen Netlify y Cloudflare Pages. Así la vista previa se comporta igual que producción.
+ */
+function trailingSlashRedirect(): Plugin {
+  // string[] (y no '/' | '/foro/'): así includes() acepta cualquier ruta que llegue al servidor
+  const pagePaths: string[] = Object.values(PAGES).map((page) => page.path)
+  return {
+    name: 'mientras-espero:trailing-slash',
+    configurePreviewServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const [path, query = ''] = (req.url ?? '').split('?')
+        if (pagePaths.includes(`${path}/`)) {
+          res.statusCode = 301 // "movido permanentemente": también le indica a Google cuál es la URL buena
+          res.setHeader('Location', `${path}/${query ? `?${query}` : ''}`)
+          res.end()
+          return
+        }
+        next()
+      })
     },
   }
 }
@@ -63,6 +89,9 @@ function preloadHeroImage(): Plugin {
       order: 'post', // después de que Vite procesó todo y ya existe el bundle
       handler(_html, ctx) {
         if (!ctx.bundle) return
+        // Solo la página de la cafetería tiene esa foto arriba; precargarla en el Foro
+        // gastaría datos en una imagen que ahí no se muestra.
+        if (ctx.path !== `/${PAGES.cafe.html}`) return
 
         // "assets/entrada-720-B4Ej_x9.webp" → ancho 720
         const pattern = new RegExp(`^assets/${HERO_IMAGE.name}-(\\d+)-[\\w-]+\\.webp$`)
@@ -124,10 +153,9 @@ function seoFiles(siteUrl: string): Plugin {
         fileName: 'sitemap.xml',
         source: `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${siteUrl}/</loc>
-    <lastmod>${today}</lastmod>
-  </url>
+${Object.values(PAGES)
+  .map((page) => `  <url>\n    <loc>${siteUrl}${page.path}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`)
+  .join('\n')}
 </urlset>
 `,
       })
@@ -154,7 +182,30 @@ export default defineConfig(({ mode }) => {
       seoFiles(siteUrl),
       preloadHeroImage(),
       securityHeadersFile(),
+      trailingSlashRedirect(),
     ],
+    // 'mpa' (multi-page app): si una ruta no existe, el servidor responde 404 en vez de
+    // devolver index.html ("respaldo de SPA"). Así /foro sirve foro/index.html y no la cafetería.
+    appType: 'mpa',
+    // Sitio de VARIAS páginas: cada HTML es una página con sus propias meta etiquetas.
+    // Vite compila cada una y comparte entre ellas el código común (React, componentes, CSS).
+    build: {
+      rolldownOptions: {
+        input: Object.fromEntries(
+          Object.entries(PAGES).map(([id, page]) => [id, resolve(import.meta.dirname, page.html)]),
+        ),
+        // El código que comparten las páginas (React, componentes comunes) va en un archivo
+        // aparte; el navegador lo descarga una vez y lo reutiliza al pasar de una página a otra.
+        output: {
+          chunkFileNames: 'assets/compartido-[hash].js',
+          // El CSS es uno solo para todo el sitio (los dos temas viven en él)
+          assetFileNames: (asset) =>
+            asset.names.some((name) => name.endsWith('.css'))
+              ? 'assets/estilos-[hash][extname]'
+              : 'assets/[name]-[hash][extname]',
+        },
+      },
+    },
     // `npm run preview` manda las MISMAS cabeceras que producción: así se prueban en local
     preview: { headers: securityHeaders },
   }
