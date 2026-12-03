@@ -1,12 +1,12 @@
 import { Footer } from './components/layout/Footer'
 import { Header } from './components/layout/Header'
 import { SkipLink } from './components/layout/SkipLink'
+import { About } from './sections/About'
 import { Hero } from './sections/Hero'
+import { Menu } from './sections/Menu'
 
 // Secciones de relleno TEMPORALES: se reemplazan una por una en la fase 3.
 const placeholderSections = [
-  { id: 'menu', title: 'Menú' },
-  { id: 'nosotros', title: 'Nosotros' },
   { id: 'galeria', title: 'Galería' },
   { id: 'ubicacion', title: 'Ubicación' },
   { id: 'contacto', title: 'Contacto' },
@@ -20,6 +20,8 @@ function App() {
       {/* tabIndex={-1} permite que el SkipLink mueva el foco aquí */}
       <main id="contenido" tabIndex={-1} className="outline-none">
         <Hero />
+        <Menu />
+        <About />
         {placeholderSections.map((section) => (
           <section
             key={section.id}
