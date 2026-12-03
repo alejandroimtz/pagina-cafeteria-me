@@ -1,10 +1,11 @@
 import { business } from '../../data/business'
-import { formatTime } from '../../lib/format'
+import { directionsUrl } from '../../lib/maps'
 import { buildWhatsAppUrl } from '../../lib/whatsapp'
 import { LogoMark } from '../ui/LogoMark'
+import { ScheduleList } from '../ui/ScheduleList'
 import { FacebookIcon, InstagramIcon } from '../ui/SocialIcons'
 
-const { address, hours, social } = business
+const { social } = business
 const currentYear = new Date().getFullYear()
 
 // Clases compartidas por los títulos de cada columna (estilo "ficha de museo")
@@ -20,37 +21,54 @@ export function Footer() {
           <LogoMark className="mb-4 h-12 w-auto" />
           <p className="font-display text-2xl font-semibold">{business.name}</p>
           <p className="mt-1 text-cream-soft">
-            {business.tagline} en {address.city}
+            {business.tagline} en {business.city}
           </p>
         </div>
 
-        {/* Columna 2: visítanos */}
+        {/* Columna 2: sucursales */}
         <div>
-          <h2 className={columnTitle}>Visítanos</h2>
-          <address className="mt-3 leading-relaxed not-italic">
-            {address.street}
-            <br />
-            {address.neighborhood}, {address.postalCode}
-            <br />
-            {address.city}, {address.state}
-          </address>
-          <p className="mt-3">
-            {hours.label}
-            <br />
-            {formatTime(hours.opens)} – {formatTime(hours.closes)}
-          </p>
-          <a
-            href={business.mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`mt-3 inline-block font-medium ${footerLink}`}
-          >
-            Cómo llegar
-            <span className="sr-only"> (abre Google Maps en una pestaña nueva)</span>
-          </a>
+          <h2 className={columnTitle}>Sucursales</h2>
+          <ul className="mt-3 space-y-6">
+            {business.branches.map((branch) => (
+              <li key={branch.id}>
+                <p className="font-display text-lg">{branch.name}</p>
+                <address className="text-cream-soft not-italic">{branch.address.street}</address>
+                <ScheduleList schedule={branch.hours.schedule} className="text-sm text-cream-soft" />
+                <a
+                  href={directionsUrl(branch)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`text-sm font-medium ${footerLink}`}
+                >
+                  Cómo llegar
+                  <span className="sr-only"> a {branch.mapsName} (abre Google Maps en una pestaña nueva)</span>
+                </a>
+                <div className="mt-2 flex gap-4">
+                  <a
+                    href={branch.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Instagram de ${branch.mapsName} (se abre en una pestaña nueva)`}
+                    className="inline-flex size-11 items-center justify-center rounded-full ring-1 ring-cream/30 transition-colors hover:bg-cream hover:text-oxblood"
+                  >
+                    <InstagramIcon />
+                  </a>
+                  <a
+                    href={branch.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Facebook de ${branch.mapsName} (se abre en una pestaña nueva)`}
+                    className="inline-flex size-11 items-center justify-center rounded-full ring-1 ring-cream/30 transition-colors hover:bg-cream hover:text-oxblood"
+                  >
+                    <FacebookIcon />
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* Columna 3: contacto y redes */}
+        {/* Columna 3: contacto (las redes van con cada sucursal) */}
         <div>
           <h2 className={columnTitle}>Contacto</h2>
           <ul className="mt-3 space-y-2">
@@ -62,28 +80,6 @@ export function Footer() {
                 className={footerLink}
               >
                 WhatsApp: {business.phoneDisplay}
-              </a>
-            </li>
-            <li>
-              <a
-                href={social.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-flex items-center gap-2 ${footerLink}`}
-              >
-                <FacebookIcon />
-                Facebook
-              </a>
-            </li>
-            <li>
-              <a
-                href={social.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-flex items-center gap-2 ${footerLink}`}
-              >
-                <InstagramIcon />
-                Instagram
               </a>
             </li>
             {/* Solo se muestra cuando tengamos el enlace de Uber Eats */}

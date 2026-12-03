@@ -4,6 +4,9 @@ export interface GalleryPhoto {
   alt: string // descripción para lectores de pantalla y Google
 }
 
+/** Todas las fotos son de esta sucursal */
+export const galleryBranchId = 'reforma'
+
 // La foto "entrada" se usa en el Inicio, por eso no se repite aquí.
 export const galleryPhotos: GalleryPhoto[] = [
   {

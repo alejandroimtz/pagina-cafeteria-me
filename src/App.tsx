@@ -4,11 +4,11 @@ import { SkipLink } from './components/layout/SkipLink'
 import { About } from './sections/About'
 import { Gallery } from './sections/Gallery'
 import { Hero } from './sections/Hero'
+import { Location } from './sections/Location'
 import { Menu } from './sections/Menu'
 
 // Secciones de relleno TEMPORALES: se reemplazan una por una en la fase 3.
 const placeholderSections = [
-  { id: 'ubicacion', title: 'Ubicación' },
   { id: 'contacto', title: 'Contacto' },
 ]
 
@@ -23,6 +23,7 @@ function App() {
         <Menu />
         <About />
         <Gallery />
+        <Location />
         {placeholderSections.map((section) => (
           <section
             key={section.id}

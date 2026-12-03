@@ -5,7 +5,7 @@
 export const about = {
   title: 'Un café para quedarse',
   paragraphs: [
-    'Mientras Espero es un café galería en el Centro de Tehuacán donde el tiempo corre más despacio. Aquí esperar no es tiempo perdido: es la excusa perfecta para una buena taza.',
+    'Mientras Espero es un café galería con dos casas en el Centro de Tehuacán, donde el tiempo corre más despacio. Aquí esperar no es tiempo perdido: es la excusa perfecta para una buena taza.',
     'Entre pinturas, piezas de teatro y objetos vintage, cada rincón tiene algo que mirar. Ven por un café, quédate por la charla y date tiempo para descubrir cada detalle.',
   ],
   // Frase destacada, como la cédula de una obra

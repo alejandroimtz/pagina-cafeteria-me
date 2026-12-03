@@ -1,7 +1,9 @@
 import { SectionHeading } from '../components/ui/SectionHeading'
-import { business } from '../data/business'
-import { galleryPhotos } from '../data/gallery'
+import { getBranch } from '../data/business'
+import { galleryBranchId, galleryPhotos } from '../data/gallery'
 import { imageSrcSet, imageUrl } from '../lib/images'
+
+const branch = getBranch(galleryBranchId)
 
 export function Gallery() {
   return (
@@ -9,9 +11,9 @@ export function Gallery() {
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <SectionHeading eyebrow="Sala III · Galería" title="Recorre el lugar" id="galeria-titulo">
           <p>
-            Un vistazo a nuestras salas, obras y mesas.{' '}
+            Un vistazo a nuestra sucursal {branch.name}: sus salas, obras y mesas.{' '}
             <a
-              href={business.social.instagram}
+              href={branch.instagram}
               target="_blank"
               rel="noopener noreferrer"
               className="font-medium text-wine underline underline-offset-4 hover:text-burgundy"
