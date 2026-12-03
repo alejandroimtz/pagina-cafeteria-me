@@ -1,4 +1,6 @@
+import { Footer } from './components/layout/Footer'
 import { Header } from './components/layout/Header'
+import { SkipLink } from './components/layout/SkipLink'
 
 // Secciones de relleno TEMPORALES para probar la navegación.
 // En la fase 3 cada una se reemplaza por su componente real.
@@ -14,8 +16,10 @@ const placeholderSections = [
 function App() {
   return (
     <>
+      <SkipLink />
       <Header />
-      <main id="contenido">
+      {/* tabIndex={-1} permite que el SkipLink mueva el foco aquí */}
+      <main id="contenido" tabIndex={-1} className="outline-none">
         {placeholderSections.map((section) => (
           <section
             key={section.id}
@@ -26,6 +30,7 @@ function App() {
           </section>
         ))}
       </main>
+      <Footer />
     </>
   )
 }
