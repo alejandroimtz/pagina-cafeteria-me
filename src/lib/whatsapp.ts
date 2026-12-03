@@ -1,5 +1,8 @@
 import { business } from '../data/business'
 
+/** Mensaje general para los botones "Pedir por WhatsApp". */
+export const ORDER_MESSAGE = '¡Hola! Me gustaría hacer un pedido.'
+
 /**
  * Crea un enlace que abre WhatsApp con el chat de la cafetería.
  * Si se pasa un mensaje, aparece ya escrito en la caja de texto.

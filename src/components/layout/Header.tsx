@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { business } from '../../data/business'
-import { buildWhatsAppUrl } from '../../lib/whatsapp'
+import { buildWhatsAppUrl, ORDER_MESSAGE } from '../../lib/whatsapp'
 
 const navLinks = [
   { href: '#menu', label: 'Menú' },
@@ -10,7 +10,7 @@ const navLinks = [
   { href: '#contacto', label: 'Contacto' },
 ]
 
-const orderUrl = buildWhatsAppUrl('¡Hola! Me gustaría hacer un pedido.')
+const orderUrl = buildWhatsAppUrl(ORDER_MESSAGE)
 
 export function Header() {
   // Estado: ¿el menú móvil está abierto?
