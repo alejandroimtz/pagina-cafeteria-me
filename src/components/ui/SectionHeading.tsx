@@ -14,7 +14,7 @@ interface SectionHeadingProps {
 export function SectionHeading({ eyebrow, title, id, children }: SectionHeadingProps) {
   return (
     <div className="max-w-2xl">
-      <p className="text-sm font-medium tracking-[0.2em] text-wine uppercase">{eyebrow}</p>
+      <p className="text-sm font-medium tracking-[0.2em] text-accent uppercase">{eyebrow}</p>
       <h2 id={id} className="mt-2 text-4xl font-semibold md:text-5xl">
         {title}
       </h2>

@@ -36,7 +36,7 @@ export function Menu() {
   }
 
   return (
-    <section id="menu" aria-labelledby="menu-titulo" className="bg-cream-ivory/60 py-16 md:py-24">
+    <section id="menu" aria-labelledby="menu-titulo" className="bg-page-alt/60 py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <SectionHeading eyebrow="Sala I · El menú" title="Nuestro menú" id="menu-titulo">
           <p>Barra de espresso, tés, chais, alimentos y postres de la casa. Pide en tu mesa o por WhatsApp.</p>
@@ -67,8 +67,8 @@ export function Menu() {
                 onClick={() => setActiveId(category.id)}
                 className={`min-h-11 shrink-0 rounded-full border-2 px-5 font-medium whitespace-nowrap transition-colors ${
                   isActive
-                    ? 'border-burgundy bg-burgundy text-cream'
-                    : 'border-cream-dark text-burgundy hover:border-burgundy'
+                    ? 'border-strong bg-strong text-on-strong'
+                    : 'border-line text-heading hover:border-heading'
                 }`}
               >
                 {category.title}
@@ -89,7 +89,7 @@ export function Menu() {
             className="mt-8"
           >
             {category.note && (
-              <p className="mb-8 border-l-2 border-wine bg-cream px-4 py-3 text-sm">{category.note}</p>
+              <p className="mb-8 border-l-2 border-accent bg-surface px-4 py-3 text-sm">{category.note}</p>
             )}
 
             <div className="grid gap-6 md:grid-cols-2">
@@ -108,11 +108,11 @@ export function Menu() {
 function MenuGroupCard({ group }: { group: MenuGroup }) {
   return (
     // Doble borde: guiño a las cartas de menú impresas de antes
-    <article className="border-4 border-double border-cream-dark bg-cream p-5 shadow-frame md:p-7">
+    <article className="border-4 border-double border-line bg-surface p-5 shadow-frame md:p-7">
       <h3 className="text-2xl font-semibold">{group.title}</h3>
       {group.description && <p className="mt-1 text-sm italic">{group.description}</p>}
 
-      <ul className="mt-4 divide-y divide-cream-dark/60">
+      <ul className="mt-4 divide-y divide-line/60">
         {group.items.map((item) => (
           <MenuItemRow key={item.id} item={item} groupTitle={group.title} />
         ))}
@@ -132,8 +132,8 @@ function MenuItemRow({ item, groupTitle }: { item: MenuItem; groupTitle: string 
     <li className="py-4">
       {/* Nombre ······ precio (línea punteada como en las cartas vintage) */}
       <div className="flex items-baseline gap-2">
-        <h4 className="font-display text-lg font-medium text-burgundy">{item.name}</h4>
-        <span aria-hidden="true" className="min-w-4 flex-1 border-b-2 border-dotted border-cream-dark" />
+        <h4 className="font-display text-lg font-medium text-heading">{item.name}</h4>
+        <span aria-hidden="true" className="min-w-4 flex-1 border-b-2 border-dotted border-line" />
         <span className="font-semibold tabular-nums">{price}</span>
       </div>
 
@@ -154,7 +154,7 @@ function MenuItemRow({ item, groupTitle }: { item: MenuItem; groupTitle: string 
           href={orderUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 shrink-0 items-center text-sm font-medium text-wine underline-offset-4 hover:underline"
+          className="inline-flex min-h-11 shrink-0 items-center text-sm font-medium text-accent underline-offset-4 hover:underline"
         >
           Pedir
           <span className="sr-only">

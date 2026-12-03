@@ -12,7 +12,7 @@ export function Hero() {
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-12 md:grid-cols-[1.1fr_1fr] md:gap-16 md:px-8 md:py-20">
         {/* ---------- Columna de texto ---------- */}
         <div>
-          <p className="text-sm font-medium tracking-[0.2em] text-wine uppercase motion-safe:animate-fade-up">
+          <p className="text-sm font-medium tracking-[0.2em] text-accent uppercase motion-safe:animate-fade-up">
             {business.tagline} · {business.city}
           </p>
 
@@ -38,7 +38,7 @@ export function Hero() {
           {/* Con 2 sucursales, "Cómo llegar" lleva a la sección donde se elige cuál */}
           <a
             href="#ubicacion"
-            className="mt-5 inline-flex min-h-11 items-center font-medium text-burgundy underline underline-offset-4 hover:text-wine"
+            className="mt-5 inline-flex min-h-11 items-center font-medium text-heading underline underline-offset-4 hover:text-accent"
           >
             Ver sucursales y horarios →
           </a>
@@ -47,7 +47,7 @@ export function Hero() {
         {/* ---------- Columna de imagen: un "cuadro" de galería ---------- */}
         <figure className="mx-auto w-full max-w-sm md:max-w-md">
           {/* Marco: passe-partout crema + sombra de cuadro colgado */}
-          <div className="bg-cream-ivory p-3 shadow-frame ring-1 ring-cream-dark md:p-4">
+          <div className="bg-surface-raised p-3 shadow-frame ring-1 ring-line md:p-4">
             {/* Imagen principal: SIN loading="lazy" y con prioridad alta (es el LCP).
                 srcSet y sizes DEBEN coincidir con el preload de index.html (vite.config.ts),
                 por eso ambos salen de config/images.ts */}
@@ -59,14 +59,14 @@ export function Hero() {
               width={960}
               height={1280}
               fetchPriority="high"
-              className="aspect-3/4 w-full bg-burgundy object-cover"
+              className="aspect-3/4 w-full bg-strong object-cover"
             />
           </div>
 
           {/* Ficha de museo */}
-          <figcaption className="mt-4 border-l-2 border-wine pl-3 text-sm">
+          <figcaption className="mt-4 border-l-2 border-accent pl-3 text-sm">
             <span className="font-display italic">La entrada</span>
-            <span className="block text-burgundy-dark/80">
+            <span className="block text-ink/80">
               Sucursal {photoBranch.name} · {photoBranch.address.street}
             </span>
           </figcaption>

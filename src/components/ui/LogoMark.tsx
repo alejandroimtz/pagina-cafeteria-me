@@ -1,5 +1,5 @@
 // Logo "ME" vectorizado a partir de fotos-originales/logo-me.webp.
-// Usa currentColor: toma el color del texto donde se coloque (text-cream, text-burgundy...).
+// Usa currentColor: toma el color del texto donde se coloque (text-heading, text-on-inverse...).
 interface LogoMarkProps {
   className?: string
   /** Texto para lectores de pantalla. Si se omite, el logo es decorativo. */

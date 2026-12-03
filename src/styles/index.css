@@ -3,24 +3,50 @@
 /* ==========================================================
    1. TOKENS DE LA MARCA
    Todo lo que se define aquí genera clases de Tailwind:
-   --color-cream    -> bg-cream, text-cream, border-cream...
+   --color-page     -> bg-page, text-page, border-page...
    --font-display   -> font-display
    ========================================================== */
+/* Paleta de la marca (referencia; ya NO genera clases, se usan los tokens de abajo):
+   borgoña #70261d (fondo del logo) · vino #a23b2a · borgoña vintage #8c3324
+   oxblood #5a1e17 · borgoña oscuro #33110c
+   crema #fbf3e1 (trazo del logo) · marfil #f7ecd4 · crema suave #efe2c6 · crema oscura #dcc8a3 */
 @theme {
-  /* Borgoñas ladrillo: ajustados al tono del logo (#70261d).
-     Contraste sobre cream: burgundy 9.6, vintage 7.3, wine 6.0, oxblood 11.6, dark 15.5 */
-  --color-burgundy: #70261d; /* color exacto del fondo del logo */
-  --color-burgundy-vintage: #8c3324;
-  --color-wine: #a23b2a;
-  --color-oxblood: #5a1e17;
-  --color-burgundy-dark: #33110c;
+  /* ----------------------------------------------------------
+     TOKENS SEMÁNTICOS: nombrados por FUNCIÓN, no por color.
+     Aquí van los valores del modo CLARO; el modo oscuro los
+     reemplaza más abajo con [data-theme='dark'].
+     Los componentes SOLO deben usar estos (bg-page, text-heading...).
+     ---------------------------------------------------------- */
 
-  /* Cremas: el "papel antiguo" */
-  --color-cream: #fbf3e1; /* crema exacta del trazo del logo */
-  --color-cream-ivory: #f7ecd4;
-  --color-cream-soft: #efe2c6;
-  --color-cream-warm: #e6d7b9;
-  --color-cream-dark: #dcc8a3;
+  /* Fondos */
+  --color-page: #fbf3e1; /* fondo general de la página */
+  --color-page-alt: #f7ecd4; /* bandas alternas (Menú, Galería); se usa con /60 */
+  --color-surface: #fbf3e1; /* tarjetas que van SOBRE una banda: menú, marcos de la galería */
+  --color-surface-raised: #f7ecd4; /* "passe-partout": marco de la foto principal, tarjetas de sucursal */
+  --color-muted: #efe2c6; /* relleno mientras carga una foto, fachada del mapa */
+  --color-line: #dcc8a3; /* bordes, divisores, línea punteada del menú */
+
+  /* Texto */
+  --color-ink: #33110c; /* texto normal */
+  --color-heading: #70261d; /* títulos y nombres de productos */
+  --color-accent: #a23b2a; /* antetítulos, enlaces, detalles, anillo de foco */
+
+  /* Acciones (botones sólidos) */
+  --color-action: #a23b2a; /* botón principal */
+  --color-action-hover: #70261d;
+  --color-on-action: #fbf3e1; /* texto sobre action y action-hover */
+  --color-strong: #70261d; /* pestaña activa, botones sólidos secundarios */
+  --color-on-strong: #fbf3e1;
+
+  /* Paneles invertidos (Contacto, Nosotros, pie de página) */
+  --color-inverse: #70261d;
+  --color-inverse-deep: #5a1e17; /* pie de página */
+  --color-on-inverse: #fbf3e1;
+  --color-on-inverse-soft: #efe2c6; /* párrafos dentro del panel */
+  --color-on-inverse-muted: #dcc8a3; /* etiquetas pequeñas dentro del panel */
+
+  /* Estados */
+  --color-success: #047857; /* punto de "Abierto ahora" */
 
   /* Tipografías (con respaldos por si la fuente aún no carga) */
   --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
@@ -45,17 +71,66 @@
 }
 
 /* ==========================================================
+   1b. MODO OSCURO: "café espresso"
+   Solo se REDEFINEN los tokens; los componentes no cambian.
+   Funciona porque las clases de Tailwind usan var(--color-...),
+   y las variables CSS se heredan: al cambiarlas en <html>,
+   cambian para toda la página.
+   Contrastes verificados con: npm run contrast
+   ========================================================== */
+[data-theme='dark'] {
+  color-scheme: dark; /* barras de desplazamiento y controles nativos en oscuro */
+
+  /* En oscuro, "más arriba" = más claro (como si le llegara más luz):
+     página → banda → tarjeta → tarjeta elevada, en escalones parejos */
+  --color-page: #1a110e;
+  --color-page-alt: #2a1b16; /* con /60 sobre page da ≈ #241713 */
+  --color-surface: #2e201a;
+  --color-surface-raised: #33241d;
+  --color-muted: #3f2c25;
+  --color-line: #5a4137;
+
+  --color-ink: #f1e4c9; /* crema un poco más apagada que #fbf3e1: deslumbra menos */
+  --color-heading: #f2bfa3; /* el borgoña sobre negro no se lee: un terracota claro */
+  --color-accent: #ec9a80;
+
+  --color-action: #a23b2a;
+  --color-action-hover: #8c3324;
+  --color-on-action: #fbf3e1;
+  --color-strong: #8c3324;
+  --color-on-strong: #fbf3e1;
+
+  /* Los paneles invertidos se mantienen borgoña: son la marca y destacan sobre el fondo oscuro */
+  --color-inverse: #70261d;
+  --color-inverse-deep: #3b1510;
+  --color-on-inverse: #fbf3e1;
+  --color-on-inverse-soft: #efe2c6;
+  --color-on-inverse-muted: #dcc8a3;
+
+  --color-success: #34d399;
+
+  /* En oscuro la sombra casi no se ve: se oscurece más */
+  --shadow-frame: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -8px rgb(0 0 0 / 0.7);
+}
+
+/* Variante "dark:" para casos puntuales (p. ej. bajar el brillo de una foto).
+   Por defecto Tailwind la ata a prefers-color-scheme; la atamos a data-theme
+   porque el usuario puede elegir un tema distinto al del sistema. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* ==========================================================
    2. ESTILOS BASE (se aplican a etiquetas HTML, no a clases)
    ========================================================== */
 @layer base {
   html {
     /* Deja espacio para el encabezado fijo al saltar a #menu, #ubicacion... */
     scroll-padding-top: 5rem;
+    color-scheme: light; /* el modo oscuro lo cambia a dark */
   }
 
   body {
-    background-color: var(--color-cream);
-    color: var(--color-burgundy-dark);
+    background-color: var(--color-page);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
 
@@ -67,20 +142,28 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    color: var(--color-burgundy);
+    color: var(--color-heading);
     text-wrap: balance; /* reparte el título en líneas parejas */
+  }
+
+  /* Manita al pasar el puntero por cualquier botón. Tailwind 4 dejó de ponerla por
+     defecto (usa la flecha, como los botones del sistema operativo); los enlaces <a>
+     sí la tienen siempre. La ponemos en todos los botones para que se sientan "clicables". */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
   }
 
   /* Anillo de foco visible SOLO al navegar con teclado */
   :focus-visible {
-    outline: 3px solid var(--color-wine);
+    outline: 3px solid var(--color-accent);
     outline-offset: 3px;
     border-radius: 2px;
   }
 
   ::selection {
-    background-color: var(--color-burgundy);
-    color: var(--color-cream);
+    background-color: var(--color-strong);
+    color: var(--color-on-strong);
   }
 }
 
@@ -94,6 +177,13 @@
   }
 }
 
+/* Fundido al cambiar de tema (View Transitions API). El navegador crea estos
+   pseudo-elementos: ::view-transition-old = "foto" de antes, -new = la de después. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -101,5 +191,12 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  /* "*" no alcanza a los pseudo-elementos de las View Transitions: se apagan aparte */
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

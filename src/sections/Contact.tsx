@@ -11,27 +11,27 @@ function instagramHandle(url: string): string {
 }
 
 const socialLink =
-  'inline-flex min-h-11 items-center gap-3 rounded-full pr-4 underline-offset-4 transition-colors hover:text-cream-dark hover:underline'
+  'inline-flex min-h-11 items-center gap-3 rounded-full pr-4 underline-offset-4 transition-colors hover:text-on-inverse-muted hover:underline'
 
 export function Contact() {
   return (
     <section
       id="contacto"
       aria-labelledby="contacto-titulo"
-      className="relative overflow-hidden bg-burgundy py-16 text-cream md:py-24"
+      className="relative overflow-hidden bg-inverse py-16 text-on-inverse md:py-24"
     >
       {/* Logo gigante de fondo, como marca de agua (decorativo) */}
-      <LogoMark className="pointer-events-none absolute -right-16 -bottom-10 w-[28rem] text-cream/5 md:w-[40rem]" />
+      <LogoMark className="pointer-events-none absolute -right-16 -bottom-10 w-[28rem] text-on-inverse/5 md:w-[40rem]" />
 
       <div className="relative mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-[1.3fr_1fr] md:gap-16 md:px-8">
         {/* ---------- WhatsApp ---------- */}
         <div>
           {/* Encabezado propio: SectionHeading usa colores para fondo claro */}
-          <p className="text-sm font-medium tracking-[0.2em] text-cream-dark uppercase">Sala V · Contacto</p>
-          <h2 id="contacto-titulo" className="mt-2 text-4xl font-semibold text-cream md:text-5xl">
+          <p className="text-sm font-medium tracking-[0.2em] text-on-inverse-muted uppercase">Sala V · Contacto</p>
+          <h2 id="contacto-titulo" className="mt-2 text-4xl font-semibold text-on-inverse md:text-5xl">
             ¿Se te antojó algo?
           </h2>
-          <p className="mt-4 max-w-lg text-lg leading-relaxed text-cream-soft">
+          <p className="mt-4 max-w-lg text-lg leading-relaxed text-on-inverse-soft">
             Escríbenos por WhatsApp y haz tu pedido para llevar o a domicilio.
           </p>
 
@@ -47,7 +47,7 @@ export function Contact() {
           </a>
 
           {/* Mensajes rápidos */}
-          <p className="mt-8 text-sm font-medium text-cream-dark">Empieza con un mensaje rápido:</p>
+          <p className="mt-8 text-sm font-medium text-on-inverse-muted">Empieza con un mensaje rápido:</p>
           <ul className="mt-3 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             {QUICK_MESSAGES.map((quick, index) => (
               <li key={quick.label}>
@@ -64,13 +64,13 @@ export function Contact() {
           </ul>
 
           {business.social.uberEats && (
-            <p className="mt-6 text-cream-soft">
+            <p className="mt-6 text-on-inverse-soft">
               ¿Prefieres una app?{' '}
               <a
                 href={business.social.uberEats}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-cream underline underline-offset-4"
+                className="font-medium text-on-inverse underline underline-offset-4"
               >
                 Pide en Uber Eats
               </a>
@@ -80,11 +80,11 @@ export function Contact() {
 
         {/* ---------- Redes por sucursal ---------- */}
         <div>
-          <h3 className="font-display text-2xl font-semibold text-cream">Síguenos</h3>
+          <h3 className="font-display text-2xl font-semibold text-on-inverse">Síguenos</h3>
           <ul className="mt-6 space-y-8">
             {business.branches.map((branch) => (
               <li key={branch.id}>
-                <p className="text-xs font-medium tracking-[0.2em] text-cream-dark uppercase">
+                <p className="text-xs font-medium tracking-[0.2em] text-on-inverse-muted uppercase">
                   Sucursal {branch.name}
                 </p>
                 <ul className="mt-2 space-y-1">

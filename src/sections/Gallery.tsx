@@ -7,7 +7,7 @@ const branch = getBranch(galleryBranchId)
 
 export function Gallery() {
   return (
-    <section id="galeria" aria-labelledby="galeria-titulo" className="bg-cream-ivory/60 py-16 md:py-24">
+    <section id="galeria" aria-labelledby="galeria-titulo" className="bg-page-alt/60 py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <SectionHeading eyebrow="Sala III · Galería" title="Recorre el lugar" id="galeria-titulo">
           <p>
@@ -16,7 +16,7 @@ export function Gallery() {
               href={branch.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-wine underline underline-offset-4 hover:text-burgundy"
+              className="font-medium text-accent underline underline-offset-4 hover:text-heading"
             >
               Más fotos en Instagram
               <span className="sr-only"> (se abre en una pestaña nueva)</span>
@@ -29,7 +29,7 @@ export function Gallery() {
             <li key={photo.name}>
               <figure>
                 {/* Marco de cuadro: passe-partout + sombra */}
-                <div className="bg-cream p-1.5 shadow-frame ring-1 ring-cream-dark md:p-2">
+                <div className="bg-surface p-1.5 shadow-frame ring-1 ring-line md:p-2">
                   <img
                     // Carga diferida: se descarga cuando la foto se acerca a la pantalla
                     loading="lazy"
@@ -41,10 +41,10 @@ export function Gallery() {
                     alt={photo.alt}
                     width={480}
                     height={640}
-                    className="aspect-3/4 w-full bg-cream-soft object-cover"
+                    className="aspect-3/4 w-full bg-muted object-cover"
                   />
                 </div>
-                <figcaption className="mt-2 font-display text-sm text-burgundy italic md:text-base">
+                <figcaption className="mt-2 font-display text-sm text-heading italic md:text-base">
                   {photo.title}
                 </figcaption>
               </figure>

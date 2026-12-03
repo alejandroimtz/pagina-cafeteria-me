@@ -9,18 +9,18 @@ const { social } = business
 const currentYear = new Date().getFullYear()
 
 // Clases compartidas por los títulos de cada columna (estilo "ficha de museo")
-const columnTitle = 'text-xs font-medium tracking-[0.2em] text-cream-dark uppercase'
-const footerLink = 'underline-offset-4 transition-colors hover:text-cream-dark hover:underline'
+const columnTitle = 'text-xs font-medium tracking-[0.2em] text-on-inverse-muted uppercase'
+const footerLink = 'underline-offset-4 transition-colors hover:text-on-inverse-muted hover:underline'
 
 export function Footer() {
   return (
-    <footer className="bg-oxblood text-cream">
+    <footer className="bg-inverse-deep text-on-inverse">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-3 md:px-8">
         {/* Columna 1: marca */}
         <div>
           <LogoMark className="mb-4 h-12 w-auto" />
           <p className="font-display text-2xl font-semibold">{business.name}</p>
-          <p className="mt-1 text-cream-soft">
+          <p className="mt-1 text-on-inverse-soft">
             {business.tagline} en {business.city}
           </p>
         </div>
@@ -32,8 +32,8 @@ export function Footer() {
             {business.branches.map((branch) => (
               <li key={branch.id}>
                 <p className="font-display text-lg">{branch.name}</p>
-                <address className="text-cream-soft not-italic">{branch.address.street}</address>
-                <ScheduleList schedule={branch.hours.schedule} className="text-sm text-cream-soft" />
+                <address className="text-on-inverse-soft not-italic">{branch.address.street}</address>
+                <ScheduleList schedule={branch.hours.schedule} className="text-sm text-on-inverse-soft" />
                 <a
                   href={directionsUrl(branch)}
                   target="_blank"
@@ -49,7 +49,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Instagram de ${branch.mapsName} (se abre en una pestaña nueva)`}
-                    className="inline-flex size-11 items-center justify-center rounded-full ring-1 ring-cream/30 transition-colors hover:bg-cream hover:text-oxblood"
+                    className="inline-flex size-11 items-center justify-center rounded-full ring-1 ring-on-inverse/30 transition-colors hover:bg-on-inverse hover:text-inverse-deep"
                   >
                     <InstagramIcon />
                   </a>
@@ -58,7 +58,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Facebook de ${branch.mapsName} (se abre en una pestaña nueva)`}
-                    className="inline-flex size-11 items-center justify-center rounded-full ring-1 ring-cream/30 transition-colors hover:bg-cream hover:text-oxblood"
+                    className="inline-flex size-11 items-center justify-center rounded-full ring-1 ring-on-inverse/30 transition-colors hover:bg-on-inverse hover:text-inverse-deep"
                   >
                     <FacebookIcon />
                   </a>
@@ -99,8 +99,8 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-cream/15">
-        <p className="mx-auto max-w-6xl px-5 py-5 text-sm text-cream-soft md:px-8">
+      <div className="border-t border-on-inverse/15">
+        <p className="mx-auto max-w-6xl px-5 py-5 text-sm text-on-inverse-soft md:px-8">
           © {currentYear} {business.name}. Todos los derechos reservados.
         </p>
       </div>

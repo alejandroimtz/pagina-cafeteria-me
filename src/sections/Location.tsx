@@ -16,7 +16,7 @@ function SocialIconLink({ href, label, children }: { href: string; label: string
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${label} (se abre en una pestaña nueva)`}
-      className="inline-flex size-12 items-center justify-center rounded-full border-2 border-burgundy text-burgundy transition-colors hover:bg-burgundy hover:text-cream"
+      className="inline-flex size-12 items-center justify-center rounded-full border-2 border-heading text-heading transition-colors hover:bg-strong hover:text-on-strong"
     >
       {children}
     </a>
@@ -46,8 +46,8 @@ function BranchCard({ branch }: { branch: Branch }) {
   const headingId = `sucursal-${branch.id}`
 
   return (
-    <article aria-labelledby={headingId} className="flex flex-col bg-cream-ivory p-5 shadow-frame ring-1 ring-cream-dark md:p-7">
-      <p className="text-xs font-medium tracking-[0.2em] text-wine uppercase">Sucursal</p>
+    <article aria-labelledby={headingId} className="flex flex-col bg-surface-raised p-5 shadow-frame ring-1 ring-line md:p-7">
+      <p className="text-xs font-medium tracking-[0.2em] text-accent uppercase">Sucursal</p>
       <h3 id={headingId} className="mt-1 text-3xl font-semibold">
         {branch.name}
       </h3>
@@ -59,7 +59,7 @@ function BranchCard({ branch }: { branch: Branch }) {
       {/* <dl>: pares "término -> valor" (Dirección -> ..., Horario -> ...) */}
       <dl className="mt-6 space-y-4">
         <div>
-          <dt className="text-sm font-semibold text-burgundy">Dirección</dt>
+          <dt className="text-sm font-semibold text-heading">Dirección</dt>
           <dd className="mt-1">
             <address className="leading-relaxed not-italic">
               {address.street}
@@ -69,7 +69,7 @@ function BranchCard({ branch }: { branch: Branch }) {
           </dd>
         </div>
         <div>
-          <dt className="text-sm font-semibold text-burgundy">Horario</dt>
+          <dt className="text-sm font-semibold text-heading">Horario</dt>
           <dd className="mt-1">
             <ScheduleList schedule={hours.schedule} className="space-y-1" />
           </dd>
@@ -91,7 +91,7 @@ function BranchCard({ branch }: { branch: Branch }) {
 
       {/* mt-auto empuja el mapa al fondo: las dos tarjetas quedan alineadas */}
       <div className="mt-auto pt-6">
-        <div className="bg-cream p-1.5 ring-1 ring-cream-dark">
+        <div className="bg-surface p-1.5 ring-1 ring-line">
           <MapEmbed src={embedUrl(branch)} title={`Mapa de ${branch.mapsName}`} />
         </div>
       </div>

@@ -19,11 +19,11 @@ const baseClasses =
   'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 font-medium transition-colors'
 
 const variantClasses: Record<Variant, string> = {
-  primary: 'bg-wine text-cream hover:bg-burgundy',
-  secondary: 'border-2 border-burgundy text-burgundy hover:bg-burgundy hover:text-cream',
-  // Para fondos oscuros (borgoña / oxblood)
-  inverse: 'bg-cream text-burgundy hover:bg-cream-soft',
-  'inverse-outline': 'border-2 border-cream/70 text-cream hover:bg-cream hover:text-burgundy',
+  primary: 'bg-action text-on-action hover:bg-action-hover',
+  secondary: 'border-2 border-heading text-heading hover:bg-strong hover:text-on-strong',
+  // Para usar dentro de paneles invertidos (bg-inverse / bg-inverse-deep)
+  inverse: 'bg-on-inverse text-inverse hover:bg-on-inverse-soft',
+  'inverse-outline': 'border-2 border-on-inverse/70 text-on-inverse hover:bg-on-inverse hover:text-inverse',
 }
 
 export function ButtonLink({
