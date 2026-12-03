@@ -1,9 +1,9 @@
 import { ButtonLink } from '../components/ui/ButtonLink'
+import { HERO_IMAGE } from '../config/images'
 import { business, getBranch } from '../data/business'
 import { imageSrcSet, imageUrl } from '../lib/images'
 import { buildWhatsAppUrl, ORDER_MESSAGE } from '../lib/whatsapp'
 
-const HERO_IMAGE = 'entrada' // generada por `npm run images`
 const photoBranch = getBranch('reforma') // la foto es de la sucursal Reforma
 
 export function Hero() {
@@ -48,11 +48,13 @@ export function Hero() {
         <figure className="mx-auto w-full max-w-sm md:max-w-md">
           {/* Marco: passe-partout crema + sombra de cuadro colgado */}
           <div className="bg-cream-ivory p-3 shadow-frame ring-1 ring-cream-dark md:p-4">
-            {/* Imagen principal: SIN loading="lazy" y con prioridad alta (es el LCP) */}
+            {/* Imagen principal: SIN loading="lazy" y con prioridad alta (es el LCP).
+                srcSet y sizes DEBEN coincidir con el preload de index.html (vite.config.ts),
+                por eso ambos salen de config/images.ts */}
             <img
-              src={imageUrl(HERO_IMAGE, 960)}
-              srcSet={imageSrcSet(HERO_IMAGE)}
-              sizes="(min-width: 768px) 420px, 90vw"
+              src={imageUrl(HERO_IMAGE.name, 960)}
+              srcSet={imageSrcSet(HERO_IMAGE.name)}
+              sizes={HERO_IMAGE.sizes}
               alt="Entrada de Mientras Espero: pasillo de paredes rojas con plantas, lámpara de globos, una pintura de rostros y un arco al fondo"
               width={960}
               height={1280}

@@ -1,3 +1,5 @@
+import { IMAGE_WIDTHS, type ImageWidth } from '../config/images'
+
 // import.meta.glob es una función de Vite: importa TODOS los archivos que coinciden
 // con el patrón, al compilar. Resultado (ejemplo):
 // { '../assets/images/entrada-480.webp': '/assets/entrada-480-Bx7a.webp', ... }
@@ -7,9 +9,6 @@ const imageUrls = import.meta.glob<string>('../assets/images/*.webp', {
   eager: true,
   import: 'default',
 })
-
-export const IMAGE_WIDTHS = [480, 960] as const
-type ImageWidth = (typeof IMAGE_WIDTHS)[number] // 480 | 960
 
 /** URL final (con hash) de una imagen generada por `npm run images`. */
 export function imageUrl(name: string, width: ImageWidth): string {

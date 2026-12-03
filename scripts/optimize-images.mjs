@@ -1,8 +1,9 @@
 // Convierte las fotos originales (JPEG pesados del celular) a WebP optimizado.
 // Uso: npm run images
 //
-// Por cada foto genera 2 tamaños para que el navegador elija (srcset):
-//   - 480 px de ancho  -> celulares
+// Por cada foto genera 3 tamaños para que el navegador elija (srcset):
+//   - 480 px de ancho  -> celulares sencillos y la galería
+//   - 720 px de ancho  -> la foto del Inicio en la mayoría de celulares
 //   - 960 px de ancho  -> tablets, escritorio y pantallas de alta densidad
 //
 // Además: corrige la rotación y ELIMINA los metadatos EXIF
@@ -14,7 +15,9 @@ import sharp from 'sharp'
 
 const INPUT_DIR = 'fotos-originales'
 const OUTPUT_DIR = 'src/assets/images'
-const WIDTHS = [480, 960]
+// Debe coincidir con IMAGE_WIDTHS de src/config/images.ts (si falta un tamaño,
+// imageUrl() lanza un error claro al cargar la página)
+const WIDTHS = [480, 720, 960]
 const ASPECT = 4 / 3 // alto / ancho: todas las fotos son verticales 3:4
 const QUALITY = 78 // buen equilibrio calidad/peso para fotos
 
@@ -67,7 +70,7 @@ for (const photo of photos) {
 }
 
 const kb = (bytes) => `${(bytes / 1024).toFixed(0)} KB`
-console.log(`\nOriginales: ${kb(totalBefore)}  →  WebP (2 tamaños): ${kb(totalAfter)}`)
+console.log(`\nOriginales: ${kb(totalBefore)}  →  WebP (${WIDTHS.length} tamaños): ${kb(totalAfter)}`)
 
 // ---------------------------------------------------------------------------
 // Imágenes para compartir e íconos. Van a public/ porque se piden por URL fija

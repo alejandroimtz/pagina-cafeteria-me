@@ -1,6 +1,62 @@
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
+import { HERO_IMAGE, IMAGE_WIDTHS } from './src/config/images.ts'
+
+/**
+ * Plugin propio: agrega al <head> un preload de la foto del Inicio.
+ *
+ * Sin esto, el navegador descubre la foto TARDE: primero baja el JS, React se ejecuta
+ * y solo entonces aparece el <img>. Con el preload empieza a bajarla desde el HTML.
+ *
+ * Problema: los nombres finales llevan hash (entrada-720-B4Ej.webp) y solo se conocen
+ * al terminar el build. Por eso usamos order: 'post' y buscamos los nombres en ctx.bundle.
+ */
+function preloadHeroImage(): Plugin {
+  let base = '/'
+  return {
+    name: 'mientras-espero:preload-hero',
+    apply: 'build',
+    configResolved(config) {
+      base = config.base // carpeta donde se publica el sitio ("/" por defecto)
+    },
+    transformIndexHtml: {
+      order: 'post', // después de que Vite procesó todo y ya existe el bundle
+      handler(_html, ctx) {
+        if (!ctx.bundle) return
+
+        // "assets/entrada-720-B4Ej_x9.webp" → ancho 720
+        const pattern = new RegExp(`^assets/${HERO_IMAGE.name}-(\\d+)-[\\w-]+\\.webp$`)
+        const candidates = Object.keys(ctx.bundle)
+          .map((fileName) => ({ fileName, width: Number(fileName.match(pattern)?.[1]) }))
+          .filter((c) => IMAGE_WIDTHS.some((w) => w === c.width))
+          .sort((a, b) => a.width - b.width)
+
+        if (candidates.length !== IMAGE_WIDTHS.length) {
+          this.warn?.(`Preload: se esperaban ${IMAGE_WIDTHS.length} tamaños de "${HERO_IMAGE.name}"`)
+          return
+        }
+
+        return [
+          {
+            tag: 'link',
+            injectTo: 'head',
+            attrs: {
+              rel: 'preload',
+              as: 'image',
+              type: 'image/webp',
+              // Mismos srcset y sizes que el <img>: así el navegador elige el MISMO
+              // archivo y no lo descarga dos veces.
+              imagesrcset: candidates.map((c) => `${base}${c.fileName} ${c.width}w`).join(', '),
+              imagesizes: HERO_IMAGE.sizes,
+              fetchpriority: 'high',
+            },
+          },
+        ]
+      },
+    },
+  }
+}
 
 /**
  * Plugin propio: al compilar genera robots.txt y sitemap.xml con la URL del sitio.
@@ -52,6 +108,6 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
-    plugins: [react(), tailwindcss(), seoFiles(siteUrl)],
+    plugins: [react(), tailwindcss(), seoFiles(siteUrl), preloadHeroImage()],
   }
 })
