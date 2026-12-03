@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 // Es un <a> (y no un <button>) porque LLEVA a otro lugar: una sección, WhatsApp, Maps.
 // Regla: si navega -> <a>; si ejecuta una acción en la página -> <button>.
 
-type Variant = 'primary' | 'secondary'
+type Variant = 'primary' | 'secondary' | 'inverse' | 'inverse-outline'
 
 interface ButtonLinkProps {
   href: string
@@ -21,6 +21,9 @@ const baseClasses =
 const variantClasses: Record<Variant, string> = {
   primary: 'bg-wine text-cream hover:bg-burgundy',
   secondary: 'border-2 border-burgundy text-burgundy hover:bg-burgundy hover:text-cream',
+  // Para fondos oscuros (borgoña / oxblood)
+  inverse: 'bg-cream text-burgundy hover:bg-cream-soft',
+  'inverse-outline': 'border-2 border-cream/70 text-cream hover:bg-cream hover:text-burgundy',
 }
 
 export function ButtonLink({

@@ -5,6 +5,23 @@ interface IconProps {
   className?: string
 }
 
+/** Globo de conversación genérico (para WhatsApp / mensajes) */
+export function ChatIcon({ className = 'size-5' }: IconProps) {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.1L4 20z" />
+    </svg>
+  )
+}
+
 export function FacebookIcon({ className = 'size-5' }: IconProps) {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className={className}>

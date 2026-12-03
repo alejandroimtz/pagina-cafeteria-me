@@ -3,6 +3,13 @@ import { business } from '../data/business'
 /** Mensaje general para los botones "Pedir por WhatsApp". */
 export const ORDER_MESSAGE = '¡Hola! Me gustaría hacer un pedido.'
 
+/** Mensajes rápidos de la sección Contacto: un toque y el texto ya está escrito. */
+export const QUICK_MESSAGES = [
+  { label: 'Hacer un pedido', message: ORDER_MESSAGE },
+  { label: 'Pedido a domicilio', message: '¡Hola! Quiero hacer un pedido a domicilio. Mi dirección es: ' },
+  { label: 'Tengo una pregunta', message: '¡Hola! Tengo una pregunta: ' },
+]
+
 /**
  * Crea un enlace que abre WhatsApp con el chat de la cafetería.
  * Si se pasa un mensaje, aparece ya escrito en la caja de texto.

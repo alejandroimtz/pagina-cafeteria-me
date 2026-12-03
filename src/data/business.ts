@@ -9,7 +9,7 @@ export const business = {
   name: 'Mientras Espero',
   tagline: 'Café galería',
   city: 'Tehuacán',
-  phoneDisplay: '238 228 9003', // PENDIENTE: ¿es el mismo WhatsApp para las dos sucursales?
+  phoneDisplay: '238 228 9003', // mismo WhatsApp para las dos sucursales
   // En desarrollo se puede sobrescribir con VITE_WHATSAPP_NUMBER (.env.development.local).
   // Si la variable no existe, se usa el número real de la cafetería.
   whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER || '522382289003',
