@@ -23,10 +23,10 @@ export function OpenStatus({ hours }: { hours: OpeningHours }) {
 
   return (
     // role="status": si el texto cambia (p. ej. a las 10:30 p.m.), el lector de pantalla lo anuncia
-    <p role="status" className="inline-flex items-center gap-2 rounded-full bg-cream px-4 py-2 text-sm font-medium ring-1 ring-cream-dark">
+    <p role="status" className="inline-flex items-center gap-2 rounded-full bg-surface px-4 py-2 text-sm font-medium ring-1 ring-line">
       <span
         aria-hidden="true"
-        className={`size-2.5 rounded-full ${status.isOpen ? 'bg-emerald-700' : 'bg-burgundy-dark/40'}`}
+        className={`size-2.5 rounded-full ${status.isOpen ? 'bg-success' : 'bg-ink/40'}`}
       />
       {describe(status)}
     </p>

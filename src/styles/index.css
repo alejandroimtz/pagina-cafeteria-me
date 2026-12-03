@@ -3,25 +3,14 @@
 /* ==========================================================
    1. TOKENS DE LA MARCA
    Todo lo que se define aquí genera clases de Tailwind:
-   --color-cream    -> bg-cream, text-cream, border-cream...
+   --color-page     -> bg-page, text-page, border-page...
    --font-display   -> font-display
    ========================================================== */
+/* Paleta de la marca (referencia; ya NO genera clases, se usan los tokens de abajo):
+   borgoña #70261d (fondo del logo) · vino #a23b2a · borgoña vintage #8c3324
+   oxblood #5a1e17 · borgoña oscuro #33110c
+   crema #fbf3e1 (trazo del logo) · marfil #f7ecd4 · crema suave #efe2c6 · crema oscura #dcc8a3 */
 @theme {
-  /* Borgoñas ladrillo: ajustados al tono del logo (#70261d).
-     Contraste sobre cream: burgundy 9.6, vintage 7.3, wine 6.0, oxblood 11.6, dark 15.5 */
-  --color-burgundy: #70261d; /* color exacto del fondo del logo */
-  --color-burgundy-vintage: #8c3324;
-  --color-wine: #a23b2a;
-  --color-oxblood: #5a1e17;
-  --color-burgundy-dark: #33110c;
-
-  /* Cremas: el "papel antiguo" */
-  --color-cream: #fbf3e1; /* crema exacta del trazo del logo */
-  --color-cream-ivory: #f7ecd4;
-  --color-cream-soft: #efe2c6;
-  --color-cream-warm: #e6d7b9;
-  --color-cream-dark: #dcc8a3;
-
   /* ----------------------------------------------------------
      TOKENS SEMÁNTICOS: nombrados por FUNCIÓN, no por color.
      Aquí van los valores del modo CLARO; el modo oscuro los

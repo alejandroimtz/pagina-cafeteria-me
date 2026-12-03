@@ -33,13 +33,13 @@ export function Header() {
   const closeMenu = () => setIsOpen(false)
 
   return (
-    <header className="sticky top-0 z-50 border-b border-cream-dark/60 bg-cream/90 backdrop-blur-sm">
+    <header className="sticky top-0 z-50 border-b border-line/60 bg-page/90 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8">
         {/* Marca: logo + nombre. El logo es decorativo porque el nombre ya va en texto */}
         <a
           href="#inicio"
           onClick={closeMenu}
-          className="flex items-center gap-2.5 font-display text-xl font-semibold text-burgundy"
+          className="flex items-center gap-2.5 font-display text-xl font-semibold text-heading"
         >
           <LogoMark className="h-7 w-auto" />
           {business.name}
@@ -52,7 +52,7 @@ export function Header() {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="text-sm font-medium transition-colors hover:text-wine"
+                  className="text-sm font-medium transition-colors hover:text-accent"
                 >
                   {link.label}
                 </a>
@@ -65,7 +65,7 @@ export function Header() {
           href={orderUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden min-h-11 items-center rounded-full bg-wine px-5 text-sm font-medium text-cream transition-colors hover:bg-burgundy md:inline-flex"
+          className="hidden min-h-11 items-center rounded-full bg-action px-5 text-sm font-medium text-on-action transition-colors hover:bg-action-hover md:inline-flex"
         >
           Pedir por WhatsApp
           <span className="sr-only"> (se abre en una pestaña nueva)</span>
@@ -78,7 +78,7 @@ export function Header() {
           aria-expanded={isOpen}
           aria-controls="mobile-menu"
           aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
-          className="inline-flex size-11 items-center justify-center rounded-full text-burgundy md:hidden"
+          className="inline-flex size-11 items-center justify-center rounded-full text-heading md:hidden"
         >
           <svg
             aria-hidden="true"
@@ -102,7 +102,7 @@ export function Header() {
       <div
         id="mobile-menu"
         hidden={!isOpen}
-        className="border-t border-cream-dark/60 bg-cream md:hidden"
+        className="border-t border-line/60 bg-page md:hidden"
       >
         <nav aria-label="Principal móvil">
           <ul className="flex flex-col px-5 py-4">
@@ -111,7 +111,7 @@ export function Header() {
                 <a
                   href={link.href}
                   onClick={closeMenu}
-                  className="flex min-h-12 items-center font-display text-2xl text-burgundy"
+                  className="flex min-h-12 items-center font-display text-2xl text-heading"
                 >
                   {link.label}
                 </a>
@@ -125,7 +125,7 @@ export function Header() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={closeMenu}
-            className="flex min-h-12 items-center justify-center rounded-full bg-wine px-6 font-medium text-cream"
+            className="flex min-h-12 items-center justify-center rounded-full bg-action px-6 font-medium text-on-action"
           >
             Pedir por WhatsApp
             <span className="sr-only"> (se abre en una pestaña nueva)</span>

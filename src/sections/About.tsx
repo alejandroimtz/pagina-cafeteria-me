@@ -19,21 +19,21 @@ export function About() {
           </div>
 
           {/* Frase destacada. <blockquote> = cita; la comilla es decorativa */}
-          <blockquote className="relative mt-10 max-w-md border-y border-cream-dark py-6 pl-10">
+          <blockquote className="relative mt-10 max-w-md border-y border-line py-6 pl-10">
             <span
               aria-hidden="true"
-              className="absolute top-2 left-0 font-display text-6xl leading-none text-wine/40"
+              className="absolute top-2 left-0 font-display text-6xl leading-none text-accent/40"
             >
               “
             </span>
-            <p className="font-display text-2xl text-burgundy italic">{about.quote}</p>
+            <p className="font-display text-2xl text-heading italic">{about.quote}</p>
           </blockquote>
         </div>
 
         {/* ---------- Placa de la galería ---------- */}
         <aside
           aria-label="Lo que nos hace especiales"
-          className="self-start bg-burgundy p-8 text-cream shadow-frame md:p-10"
+          className="self-start bg-inverse p-8 text-on-inverse shadow-frame md:p-10"
         >
           <LogoMark className="h-10 w-auto" />
 
@@ -42,13 +42,13 @@ export function About() {
               <li key={highlight.title} className="flex gap-4">
                 <span
                   aria-hidden="true"
-                  className="w-8 shrink-0 font-display text-xl text-cream-dark italic"
+                  className="w-8 shrink-0 font-display text-xl text-on-inverse-muted italic"
                 >
                   {romanNumerals[index]}
                 </span>
                 <div>
-                  <h3 className="font-display text-xl font-semibold text-cream">{highlight.title}</h3>
-                  <p className="mt-1 text-cream-soft">{highlight.text}</p>
+                  <h3 className="font-display text-xl font-semibold text-on-inverse">{highlight.title}</h3>
+                  <p className="mt-1 text-on-inverse-soft">{highlight.text}</p>
                 </div>
               </li>
             ))}
