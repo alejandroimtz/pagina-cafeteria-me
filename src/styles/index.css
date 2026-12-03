@@ -7,15 +7,16 @@
    --font-display   -> font-display
    ========================================================== */
 @theme {
-  /* Borgoñas: el "telón" de la marca */
-  --color-burgundy: #800020;
-  --color-burgundy-vintage: #9b1d30;
-  --color-wine: #b0303c;
-  --color-oxblood: #5e0f1a;
-  --color-burgundy-dark: #3b0a12;
+  /* Borgoñas ladrillo: ajustados al tono del logo (#70261d).
+     Contraste sobre cream: burgundy 9.6, vintage 7.3, wine 6.0, oxblood 11.6, dark 15.5 */
+  --color-burgundy: #70261d; /* color exacto del fondo del logo */
+  --color-burgundy-vintage: #8c3324;
+  --color-wine: #a23b2a;
+  --color-oxblood: #5a1e17;
+  --color-burgundy-dark: #33110c;
 
   /* Cremas: el "papel antiguo" */
-  --color-cream: #fff5e1;
+  --color-cream: #fbf3e1; /* crema exacta del trazo del logo */
   --color-cream-ivory: #f7ecd4;
   --color-cream-soft: #efe2c6;
   --color-cream-warm: #e6d7b9;
@@ -26,7 +27,7 @@
   --font-sans: 'DM Sans Variable', system-ui, 'Segoe UI', sans-serif;
 
   /* Sombra de "cuadro colgado" para fotos y tarjetas */
-  --shadow-frame: 0 1px 2px rgb(59 10 18 / 0.08), 0 8px 24px -8px rgb(59 10 18 / 0.25);
+  --shadow-frame: 0 1px 2px rgb(51 17 12 / 0.08), 0 8px 24px -8px rgb(51 17 12 / 0.25);
 
   /* Animación de entrada: aparece subiendo un poco. Genera la clase animate-fade-up */
   --animate-fade-up: fade-up 0.7s ease-out both;

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { business } from '../../data/business'
 import { buildWhatsAppUrl, ORDER_MESSAGE } from '../../lib/whatsapp'
+import { LogoMark } from '../ui/LogoMark'
 
 const navLinks = [
   { href: '#menu', label: 'Menú' },
@@ -34,12 +35,13 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-cream-dark/60 bg-cream/90 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8">
-        {/* Marca: por ahora en texto; lo cambiamos por el logo SVG cuando lo tengamos */}
+        {/* Marca: logo + nombre. El logo es decorativo porque el nombre ya va en texto */}
         <a
           href="#inicio"
           onClick={closeMenu}
-          className="font-display text-xl font-semibold text-burgundy"
+          className="flex items-center gap-2.5 font-display text-xl font-semibold text-burgundy"
         >
+          <LogoMark className="h-7 w-auto" />
           {business.name}
         </a>
 

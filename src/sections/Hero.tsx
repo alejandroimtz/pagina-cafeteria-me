@@ -1,4 +1,5 @@
 import { ButtonLink } from '../components/ui/ButtonLink'
+import { LogoMark } from '../components/ui/LogoMark'
 import { business } from '../data/business'
 import { formatTime } from '../lib/format'
 import { buildWhatsAppUrl, ORDER_MESSAGE } from '../lib/whatsapp'
@@ -70,9 +71,9 @@ export function Hero() {
             ) : (
               <div
                 aria-hidden="true"
-                className="flex aspect-4/5 w-full flex-col items-center justify-center gap-2 bg-oxblood text-cream"
+                className="flex aspect-4/5 w-full flex-col items-center justify-center gap-4 bg-burgundy text-cream"
               >
-                <span className="font-display text-7xl italic">ME</span>
+                <LogoMark className="w-3/5" />
                 <span className="text-xs tracking-[0.2em] text-cream-dark uppercase">
                   Foto del local pendiente
                 </span>

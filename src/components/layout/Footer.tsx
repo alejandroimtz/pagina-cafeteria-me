@@ -1,6 +1,7 @@
 import { business } from '../../data/business'
 import { formatTime } from '../../lib/format'
 import { buildWhatsAppUrl } from '../../lib/whatsapp'
+import { LogoMark } from '../ui/LogoMark'
 import { FacebookIcon, InstagramIcon } from '../ui/SocialIcons'
 
 const { address, hours, social } = business
@@ -16,6 +17,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-3 md:px-8">
         {/* Columna 1: marca */}
         <div>
+          <LogoMark className="mb-4 h-12 w-auto" />
           <p className="font-display text-2xl font-semibold">{business.name}</p>
           <p className="mt-1 text-cream-soft">
             {business.tagline} en {address.city}
