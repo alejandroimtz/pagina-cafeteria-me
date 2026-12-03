@@ -1,7 +1,19 @@
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
+import { SECURITY_HEADERS, toHeadersFile } from './security-headers.ts'
 import { HERO_IMAGE, IMAGE_WIDTHS } from './src/config/images.ts'
+
+/** Plugin propio: genera dist/_headers con las cabeceras de seguridad para el hosting. */
+function securityHeadersFile(): Plugin {
+  return {
+    name: 'mientras-espero:security-headers',
+    apply: 'build',
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: '_headers', source: toHeadersFile() })
+    },
+  }
+}
 
 /**
  * Plugin propio: agrega al <head> un preload de la foto del Inicio.
@@ -108,6 +120,8 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
-    plugins: [react(), tailwindcss(), seoFiles(siteUrl), preloadHeroImage()],
+    plugins: [react(), tailwindcss(), seoFiles(siteUrl), preloadHeroImage(), securityHeadersFile()],
+    // `npm run preview` manda las MISMAS cabeceras que producción: así se prueban en local
+    preview: { headers: SECURITY_HEADERS },
   }
 })
