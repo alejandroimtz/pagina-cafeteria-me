@@ -1,6 +1,7 @@
 import { Footer } from './components/layout/Footer'
 import { Header } from './components/layout/Header'
 import { SkipLink } from './components/layout/SkipLink'
+import { StructuredData } from './components/seo/StructuredData'
 import { About } from './sections/About'
 import { Contact } from './sections/Contact'
 import { Gallery } from './sections/Gallery'
@@ -11,6 +12,7 @@ import { Menu } from './sections/Menu'
 function App() {
   return (
     <>
+      <StructuredData />
       <SkipLink />
       <Header />
       {/* tabIndex={-1} permite que el SkipLink mueva el foco aquí */}

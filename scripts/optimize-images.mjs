@@ -68,3 +68,62 @@ for (const photo of photos) {
 
 const kb = (bytes) => `${(bytes / 1024).toFixed(0)} KB`
 console.log(`\nOriginales: ${kb(totalBefore)}  →  WebP (2 tamaños): ${kb(totalAfter)}`)
+
+// ---------------------------------------------------------------------------
+// Imágenes para compartir e íconos. Van a public/ porque se piden por URL fija
+// (/og-image.jpg, /apple-touch-icon.png): WhatsApp o el iPhone no saben de hashes.
+// ---------------------------------------------------------------------------
+const PUBLIC_DIR = 'public'
+const LOGO_SVG = 'src/assets/logo/logo-me.svg'
+const BURGUNDY = '#70261d'
+
+// Logo (SVG color crema) convertido a PNG del ancho pedido, con fondo transparente
+const logoPng = (width) => sharp(LOGO_SVG, { density: 300 }).resize({ width }).png().toBuffer()
+
+// 1) og-image.jpg, 1200 × 630: la proporción que usan WhatsApp, Facebook y X.
+//    Izquierda: fondo borgoña con el logo. Derecha: la foto de la entrada.
+const OG = { width: 1200, height: 630 }
+// Misma foto y MISMO recorte que en el Inicio (quita a las personas del borde inferior)
+const entranceSpec = photos.find((p) => p.name === 'entrada')
+const entranceSource = sharp(path.join(INPUT_DIR, entranceSpec.file)).rotate()
+const src = await entranceSource.metadata()
+const croppedHeight = Math.round(src.height * (1 - entranceSpec.cropBottom))
+// Ancho del panel = proporción de la foto ya recortada, para no volver a recortarla
+const photoWidth = Math.round(OG.height * (src.width / croppedHeight))
+const entrance = await entranceSource
+  .extract({ left: 0, top: 0, width: src.width, height: croppedHeight })
+  .resize(photoWidth, OG.height)
+  .toBuffer()
+const logoAreaWidth = OG.width - photoWidth
+const ogLogo = await logoPng(Math.round(logoAreaWidth * 0.75))
+const ogLogoHeight = (await sharp(ogLogo).metadata()).height
+
+const ogInfo = await sharp({
+  create: { width: OG.width, height: OG.height, channels: 3, background: BURGUNDY },
+})
+  .composite([
+    {
+      input: ogLogo,
+      left: Math.round(logoAreaWidth * 0.125), // centrado: (1 − 0.75) / 2
+      top: Math.round((OG.height - ogLogoHeight) / 2),
+    },
+    { input: entrance, left: logoAreaWidth, top: 0 },
+  ])
+  .jpeg({ quality: 82, mozjpeg: true }) // JPEG: el formato que aceptan TODAS las redes
+  .toFile(path.join(PUBLIC_DIR, 'og-image.jpg'))
+console.log(`✓ public/og-image.jpg  ${kb(ogInfo.size)}`)
+
+// 2) apple-touch-icon.png, 180 × 180: el ícono si alguien "agrega a inicio" en iPhone.
+//    Cuadrado sin esquinas redondeadas: iOS las redondea solo.
+const ICON = 180
+const iconLogo = await logoPng(Math.round(ICON * 0.8))
+const iconLogoHeight = (await sharp(iconLogo).metadata()).height
+const iconInfo = await sharp({
+  create: { width: ICON, height: ICON, channels: 3, background: BURGUNDY },
+})
+  .composite([
+    { input: iconLogo, left: Math.round(ICON * 0.1), top: Math.round((ICON - iconLogoHeight) / 2) },
+  ])
+  .png()
+  .toFile(path.join(PUBLIC_DIR, 'apple-touch-icon.png'))
+console.log(`✓ public/apple-touch-icon.png  ${kb(iconInfo.size)}`)

@@ -2,9 +2,38 @@
 <html lang="es-MX">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mientras Espero · Café galería en Tehuacán</title>
+
+    <!-- %VITE_SITE_URL% se reemplaza al compilar con el valor del .env del modo actual -->
+    <title>Mientras Espero · Café galería en Tehuacán, Puebla</title>
+    <meta
+      name="description"
+      content="Café galería en el Centro de Tehuacán con dos sucursales: Reforma y Foro&Café. Espresso, tés, chapatas, croissants y postres. Pide por WhatsApp."
+    />
+    <link rel="canonical" href="%VITE_SITE_URL%/" />
+
+    <!-- Íconos y color de la barra del navegador en el celular -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#70261d" />
+
+    <!-- Open Graph: lo que muestran WhatsApp, Facebook e Instagram al compartir el enlace -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content="Mientras Espero" />
+    <meta property="og:title" content="Mientras Espero · Café galería en Tehuacán" />
+    <meta
+      property="og:description"
+      content="Café sin prisa, entre arte, teatro y piezas con historia. Dos sucursales en el Centro de Tehuacán."
+    />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta property="og:image" content="%VITE_SITE_URL%/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo de Mientras Espero junto a la entrada de la cafetería" />
+
+    <!-- X / Twitter usa sus propias etiquetas, con Open Graph como respaldo -->
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <div id="root"></div>
