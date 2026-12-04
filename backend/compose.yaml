@@ -1,0 +1,33 @@
+# PostgreSQL para DESARROLLO, dentro de Docker (no hay que instalarlo en Windows).
+#   Encender:  docker compose up -d      Apagar:  docker compose down
+#   Los datos sobreviven a "down" porque viven en el volumen "datos-postgres".
+#   Para borrarlos y empezar de cero:  docker compose down -v
+#
+# Usuario, contraseña y nombre de la base salen de .env (nunca se escriben aquí).
+# Nombre propio del proyecto: sin esto, Docker usaría el de la carpeta ("backend"),
+# y se mezclaría con otros proyectos que también tengan una carpeta backend/.
+name: mientras-espero
+
+services:
+  db:
+    image: postgres:18-alpine # versión fija: todos usan la misma (alpine = imagen pequeña)
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Falta POSTGRES_USER en backend/.env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Falta POSTGRES_PASSWORD en backend/.env}
+      POSTGRES_DB: ${POSTGRES_DB:?Falta POSTGRES_DB en backend/.env}
+    ports:
+      # 127.0.0.1: SOLO tu computadora puede conectarse (no otros equipos de tu red Wi-Fi).
+      # 5433 afuera → 5432 adentro: el 5432 de Windows ya lo usa otro PostgreSQL instalado.
+      - '127.0.0.1:${POSTGRES_PORT:-5433}:5432'
+    volumes:
+      - datos-postgres:/var/lib/postgresql
+    healthcheck:
+      # Docker pregunta cada 5 s "¿ya aceptas conexiones?"; así sabemos cuándo está lista
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  datos-postgres:

@@ -1,0 +1,40 @@
+# Proyecto de Python de la API. Es el equivalente a package.json (o a pubspec.yaml en Flutter).
+# Las dependencias se agregan con `uv add paquete` (no a mano), y uv guarda las versiones
+# exactas en uv.lock, que SÍ se sube a git: así todos instalan exactamente lo mismo.
+[project]
+name = "mientras-espero-api"
+version = "0.1.0"
+description = "API de Mientras Espero: cartelera, menú, horarios y fotos de las dos casas"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi[standard-no-fastapi-cloud-cli]>=0.165.1",
+    "psycopg[binary]>=3.3.9",
+    "pydantic-settings>=2.16.4",
+    "sqlalchemy>=2.1.9",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+# ---------- ruff: revisa y formatea el código (como oxlint + prettier del frontend) ----------
+[tool.ruff]
+line-length = 110
+target-version = "py314"
+
+[tool.ruff.lint]
+# E/F: errores básicos · I: orden de imports · UP: sintaxis moderna · B: errores comunes · S: seguridad
+select = ["E", "F", "I", "UP", "B", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+# En las pruebas, `assert` es justo lo que queremos (S101 lo marca como inseguro en código normal)
+"tests/**" = ["S101"]
+
+[tool.ruff.format]
+quote-style = "single"
+
+# ---------- pytest ----------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
