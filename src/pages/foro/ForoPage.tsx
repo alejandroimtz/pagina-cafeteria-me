@@ -6,6 +6,8 @@ import { OpenStatus } from '../../components/ui/OpenStatus'
 import { ScheduleList } from '../../components/ui/ScheduleList'
 import { SectionHeading } from '../../components/ui/SectionHeading'
 import { getBranch } from '../../data/business'
+import { foroGallery } from '../../data/gallery'
+import { Gallery } from '../../sections/Gallery'
 import { directionsUrl, fullAddress } from '../../lib/maps'
 import { ForoHero } from '../../sections/foro/ForoHero'
 
@@ -13,7 +15,7 @@ const foro = getBranch('foro')
 
 /**
  * Página del Foro (foro/index.html). Usa el tema "póster de festival" porque
- * su HTML lleva data-brand="foro". La cartelera (parte 3) y el menú (parte 4) llegan después.
+ * su HTML lleva data-brand="foro". La cartelera y el menú llegan en las siguientes partes.
  */
 export function ForoPage() {
   return (
@@ -23,7 +25,16 @@ export function ForoPage() {
       <main id="contenido" tabIndex={-1} className="outline-none">
         <ForoHero />
 
-        <section id="visitanos" aria-labelledby="visitanos-titulo" className="bg-page-alt/60 py-16 md:py-24">
+        <Gallery
+          gallery={foroGallery}
+          eyebrow="Fotogramas"
+          title="El foro por dentro"
+          intro="Carteles, el patio y la biblioteca de nuestro Foro&Café."
+          featured
+        />
+
+        {/* Sin fondo: las bandas alternan inicio (page) → galería (page-alt) → visítanos (page) */}
+        <section id="visitanos" aria-labelledby="visitanos-titulo" className="py-16 md:py-24">
           <div className="mx-auto max-w-6xl px-5 md:px-8">
             <SectionHeading eyebrow="Visítanos" title="Dónde encontrarnos" id="visitanos-titulo" />
             <div className="mt-8 flex flex-col items-start gap-5">

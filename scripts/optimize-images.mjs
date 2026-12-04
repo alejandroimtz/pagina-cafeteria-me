@@ -32,11 +32,20 @@ const photos = [
   { file: 'me-2.jpeg', name: 'bebida-arte-latte' },
   { file: 'me-22.jpeg', name: 'rincon-lampara' },
   { file: 'me-5.jpeg', name: 'pintura-mujer' },
-  { file: 'me-9.jpeg', name: 'salon' },
+  { file: 'me-9.jpeg', name: 'terraza-otro-angulo' },
   { file: 'me-14.jpeg', name: 'cappuccino' },
   { file: 'me-10.jpeg', name: 'abanico' },
   { file: 'me-7.jpeg', name: 'arbol-patio' },
   { file: 'me-3.jpeg', name: 'ensalada' },
+  { file: 'me-23.jpeg', name: 'escritorio-ladrillo' },
+  { file: 'me-24.jpeg', name: 'marco-dorado' },
+  // Foro&Café (prefijo "foro-" para no chocar con nombres de la cafetería).
+  // me-foro6.jpeg no se usa: es la misma biblioteca que me-foro5, pero horizontal.
+  { file: 'me-foro2.jpeg', name: 'foro-carteles-sillon' },
+  { file: 'me-foro1.jpeg', name: 'foro-patio-barra' },
+  { file: 'me-foro3.jpeg', name: 'foro-carteles' },
+  { file: 'me-foro5.jpeg', name: 'foro-biblioteca' },
+  { file: 'me-foro4.jpeg', name: 'foro-patio-noche' },
 ]
 
 await mkdir(OUTPUT_DIR, { recursive: true })

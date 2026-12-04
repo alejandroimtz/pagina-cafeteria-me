@@ -24,7 +24,10 @@ export const NAV_LINKS: Record<PageId, NavLink[]> = {
     { href: '#ubicacion', label: 'Ubicación' },
     { href: '#contacto', label: 'Contacto' },
   ],
-  foro: [{ href: '#visitanos', label: 'Visítanos' }],
+  foro: [
+    { href: '#galeria', label: 'Galería' },
+    { href: '#visitanos', label: 'Visítanos' },
+  ],
 }
 
 /** Enlace a la OTRA página, que se muestra en el encabezado de cada una */

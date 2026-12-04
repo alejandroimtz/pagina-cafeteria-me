@@ -3,6 +3,7 @@ import { Header } from '../../components/layout/Header'
 import { SkipLink } from '../../components/layout/SkipLink'
 import { StructuredData } from '../../components/seo/StructuredData'
 import { business } from '../../data/business'
+import { cafeGallery } from '../../data/gallery'
 import { About } from '../../sections/About'
 import { Contact } from '../../sections/Contact'
 import { Gallery } from '../../sections/Gallery'
@@ -22,7 +23,12 @@ export function CafePage() {
         <Hero />
         <Menu />
         <About />
-        <Gallery />
+        <Gallery
+          gallery={cafeGallery}
+          eyebrow="Sala III · Galería"
+          title="Recorre el lugar"
+          intro="Un vistazo a nuestra sucursal Reforma: sus salas, obras y mesas."
+        />
         <Location />
         <Contact />
       </main>
