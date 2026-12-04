@@ -10,6 +10,8 @@ interface GalleryProps {
   intro: string // frase antes del enlace a Instagram
   /** true: la primera foto se muestra en grande (2 columnas; en tablet y escritorio, 2×2). */
   featured?: boolean
+  /** true (por defecto): fondo de franja (page-alt). false: fondo de la página, para alternar bandas. */
+  band?: boolean
 }
 
 // Ancho aproximado de cada foto según la pantalla, para que el navegador elija el tamaño del srcset
@@ -20,11 +22,15 @@ const SIZES = {
 }
 
 /** Galería de fotos de una sucursal. La usan la cafetería y el Foro con datos distintos. */
-export function Gallery({ gallery, eyebrow, title, intro, featured = false }: GalleryProps) {
+export function Gallery({ gallery, eyebrow, title, intro, featured = false, band = true }: GalleryProps) {
   const branch = getBranch(gallery.branchId)
 
   return (
-    <section id="galeria" aria-labelledby="galeria-titulo" className="bg-page-alt/60 py-16 md:py-24">
+    <section
+      id="galeria"
+      aria-labelledby="galeria-titulo"
+      className={`py-16 md:py-24 ${band ? 'bg-page-alt/60' : ''}`}
+    >
       <div className="mx-auto max-w-6xl px-5 md:px-8">
         <SectionHeading eyebrow={eyebrow} title={title} id="galeria-titulo">
           <p>

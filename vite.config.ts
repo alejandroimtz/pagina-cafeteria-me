@@ -57,6 +57,32 @@ function trailingSlashRedirect(): Plugin {
   }
 }
 
+/**
+ * Plugin propio: pone blocking="render" en el <script> de cada página al compilar.
+ *
+ * El navegador no pinta nada hasta que ese script se ejecuta (y renderPage dibuja con flushSync).
+ * Así, en la transición entre casas, la página que entra ya trae su contenido.
+ * Hace falta porque Vite REESCRIBE la etiqueta <script> al compilar y no conserva ese atributo.
+ * No retrasa lo que ve el usuario: sin JavaScript, esta página es solo un fondo vacío.
+ */
+function renderBlockingEntry(): Plugin {
+  return {
+    name: 'mientras-espero:render-blocking-entry',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html) {
+        const tag = '<script type="module" crossorigin'
+        if (!html.includes(tag)) {
+          this.warn?.('render-blocking-entry: no encontré el <script> de la página; ¿cambió el HTML de Vite?')
+          return html
+        }
+        return html.replace(tag, '<script type="module" blocking="render" crossorigin')
+      },
+    },
+  }
+}
+
 /** Plugin propio: genera dist/_headers con las cabeceras de seguridad para el hosting. */
 function securityHeadersFile(): Plugin {
   return {
@@ -181,6 +207,7 @@ export default defineConfig(({ mode }) => {
       themeInitScript(),
       seoFiles(siteUrl),
       preloadHeroImage(),
+      renderBlockingEntry(),
       securityHeadersFile(),
       trailingSlashRedirect(),
     ],

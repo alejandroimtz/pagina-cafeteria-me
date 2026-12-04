@@ -1,19 +1,17 @@
 import { useEffect, useState } from 'react'
-import { CROSS_LINK, NAV_LINKS, type PageId } from '../../config/site'
+import { NAV_LINKS, type PageId } from '../../config/site'
 import { buildWhatsAppUrl, ORDER_MESSAGE } from '../../lib/whatsapp'
-import { LogoMark } from '../ui/LogoMark'
 import { ThemeToggle } from '../ui/ThemeToggle'
+import { SiteSwitch } from './SiteSwitch'
 
 const orderUrl = buildWhatsAppUrl(ORDER_MESSAGE)
 
 interface HeaderProps {
-  page: PageId // de qué página es este encabezado: define sus enlaces
-  title: string // nombre junto al logo
+  page: PageId // de qué página es este encabezado: define sus enlaces y su casa en el interruptor
 }
 
-export function Header({ page, title }: HeaderProps) {
+export function Header({ page }: HeaderProps) {
   const navLinks = NAV_LINKS[page]
-  const crossLink = CROSS_LINK[page]
 
   // Estado: ¿el menú móvil está abierto?
   const [isOpen, setIsOpen] = useState(false)
@@ -35,16 +33,9 @@ export function Header({ page, title }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line/60 bg-page/90 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 md:px-8">
-        {/* Marca: logo + nombre. El logo es decorativo porque el nombre ya va en texto */}
-        <a
-          href="#inicio"
-          onClick={closeMenu}
-          className="flex items-center gap-2.5 font-display text-xl font-semibold whitespace-nowrap text-heading"
-        >
-          <LogoMark className="h-7 w-auto" />
-          {title}
-        </a>
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:gap-6 md:px-8">
+        {/* Marca: el interruptor de casas. Cada lado lleva el logo, y la casa actual lleva al inicio */}
+        <SiteSwitch current={page} onCurrentClick={closeMenu} />
 
         {/* Navegación de escritorio (oculta en móvil) */}
         <nav aria-label="Principal" className="hidden lg:block">
@@ -59,15 +50,6 @@ export function Header({ page, title }: HeaderProps) {
                 </a>
               </li>
             ))}
-            {/* Enlace a la otra página: separado con una línea y con flecha, porque SALE de esta página */}
-            <li className="border-l border-line pl-5 xl:pl-7">
-              <a
-                href={crossLink.href}
-                className="text-sm font-semibold whitespace-nowrap text-accent transition-colors hover:text-heading"
-              >
-                {crossLink.label} <span aria-hidden="true">→</span>
-              </a>
-            </li>
           </ul>
         </nav>
 
@@ -134,15 +116,6 @@ export function Header({ page, title }: HeaderProps) {
                 </a>
               </li>
             ))}
-            <li className="mt-2 border-t border-line/60 pt-2">
-              <a
-                href={crossLink.href}
-                onClick={closeMenu}
-                className="flex min-h-12 items-center font-display text-2xl text-accent"
-              >
-                {crossLink.label} <span aria-hidden="true">&nbsp;→</span>
-              </a>
-            </li>
           </ul>
         </nav>
         <div className="px-5 pb-6">

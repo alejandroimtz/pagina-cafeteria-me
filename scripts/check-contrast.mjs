@@ -87,6 +87,9 @@ function pairsFor(t) {
     ['anillo de foco (accent) sobre page', t.accent, t.page, UI],
     ['punto "abierto" (success) sobre surface', t.success, t.surface, UI],
     ['borde de botón secundario (heading) sobre page', t.heading, t.page, UI],
+    // Interruptor de casas: ficha con el color de cada marca, y la casa NO elegida sobre surface
+    ['interruptor: crema sobre ficha borgoña', t['brand-cafe-ink'], t['brand-cafe'], TEXT],
+    ['interruptor: blanco papel sobre ficha negra', t['brand-foro-ink'], t['brand-foro'], TEXT],
   )
   return pairs
 }

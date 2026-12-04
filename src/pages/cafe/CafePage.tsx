@@ -2,7 +2,6 @@ import { Footer } from '../../components/layout/Footer'
 import { Header } from '../../components/layout/Header'
 import { SkipLink } from '../../components/layout/SkipLink'
 import { StructuredData } from '../../components/seo/StructuredData'
-import { business } from '../../data/business'
 import { cafeGallery } from '../../data/gallery'
 import { About } from '../../sections/About'
 import { Contact } from '../../sections/Contact'
@@ -17,7 +16,7 @@ export function CafePage() {
     <>
       <StructuredData />
       <SkipLink />
-      <Header page="cafe" title={business.name} />
+      <Header page="cafe" />
       {/* tabIndex={-1} permite que el SkipLink mueva el foco aquí */}
       <main id="contenido" tabIndex={-1} className="outline-none">
         <Hero />

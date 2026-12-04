@@ -25,13 +25,19 @@ export const NAV_LINKS: Record<PageId, NavLink[]> = {
     { href: '#contacto', label: 'Contacto' },
   ],
   foro: [
+    { href: '#cartelera', label: 'Cartelera' },
     { href: '#galeria', label: 'Galería' },
     { href: '#visitanos', label: 'Visítanos' },
   ],
 }
 
-/** Enlace a la OTRA página, que se muestra en el encabezado de cada una */
-export const CROSS_LINK: Record<PageId, NavLink> = {
-  cafe: { href: PAGES.foro.path, label: 'Foro&Café' },
-  foro: { href: PAGES.cafe.path, label: 'Café galería' },
-}
+/**
+ * Las dos "casas" del sitio, EN ORDEN: cafetería a la izquierda, Foro a la derecha.
+ * El interruptor las pinta en este orden, y la transición entre páginas usa el mismo
+ * sentido (al Foro se llega deslizando desde la derecha; a la cafetería, desde la izquierda).
+ */
+export const SITES: readonly { id: PageId; label: string; shortLabel: string; href: string }[] = [
+  // shortLabel: lo que cabe en celular, junto al botón de tema y la hamburguesa
+  { id: 'cafe', label: 'Café galería', shortLabel: 'Café', href: PAGES.cafe.path },
+  { id: 'foro', label: 'Foro&Café', shortLabel: 'Foro', href: PAGES.foro.path },
+]
