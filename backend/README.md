@@ -16,6 +16,7 @@ Todos los comandos se ejecutan **dentro de `backend/`**.
 cp .env.example .env    # y cambia la contraseña en POSTGRES_PASSWORD y en DATABASE_URL
 uv sync                 # instala Python 3.14 y las dependencias en .venv/
 docker compose up -d    # enciende PostgreSQL (puerto 5433, solo accesible desde tu computadora)
+uv run alembic upgrade head   # crea las tablas
 ```
 
 ## Día a día
@@ -25,11 +26,23 @@ docker compose up -d    # enciende PostgreSQL (puerto 5433, solo accesible desde
 | Encender la base de datos | `docker compose up -d` |
 | Levantar la API (se recarga sola al guardar) | `uv run fastapi dev app/main.py` |
 | Documentación interactiva | http://localhost:8000/api/docs |
-| Pruebas | `uv run pytest` |
+| Pruebas (crean y borran su propia base `_test`) | `uv run pytest` |
 | Revisar el código | `uv run ruff check .` |
 | Formatear el código | `uv run ruff format .` |
+| Aplicar las migraciones pendientes | `uv run alembic upgrade head` |
+| ¿En qué migración está la base? | `uv run alembic current` |
 | Apagar la base (los datos se conservan) | `docker compose down` |
 | Borrar la base y empezar de cero | `docker compose down -v` |
+
+## Cambiar la estructura de la base (migraciones)
+
+1. Edita el modelo en `app/models/`.
+2. `uv run alembic revision --autogenerate -m "qué cambió"` crea el archivo en `migrations/versions/`.
+3. **Léelo antes de aplicarlo**: autogenerate no detecta todo (por ejemplo, un cambio de nombre
+   lo ve como "borrar columna + crear columna" y perderías los datos).
+4. `uv run alembic upgrade head` y `uv run pytest` (una prueba falla si un modelo y las migraciones no coinciden).
+
+Nunca edites una migración que ya se aplicó en otra computadora o en producción: crea una nueva.
 
 ## Seguridad
 
