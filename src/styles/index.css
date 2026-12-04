@@ -113,6 +113,81 @@
   --shadow-frame: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -8px rgb(0 0 0 / 0.7);
 }
 
+/* ==========================================================
+   1c. MARCA FORO: "póster de festival de cine"
+   La página del Foro lleva <html data-brand="foro">. Mismos tokens, otros valores:
+   blanco, negro y el borgoña de la marca como acento.
+   Se definen TODOS los tokens en cada bloque para que ninguno "se cuele" desde la
+   cafetería. Orden importante: estos bloques van DESPUÉS del modo oscuro de la
+   cafetería; [data-brand][data-theme] tiene más especificidad y gana en oscuro.
+   ========================================================== */
+[data-brand='foro'] {
+  --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  /* Anton solo tiene un grosor: sin esto, font-semibold "inventaría" una negrita deforme */
+  font-synthesis: none;
+
+  --color-page: #f2f0ea; /* blanco cálido, como papel de cartel */
+  --color-page-alt: #e4e0d6;
+  --color-surface: #f8f7f3;
+  --color-surface-raised: #fbfaf7;
+  --color-muted: #dcd8ce;
+  --color-line: #c4bfb3;
+
+  --color-ink: #141414;
+  --color-heading: #0b0b0b;
+  --color-accent: #9a3626;
+
+  --color-action: #0b0b0b; /* botón principal NEGRO: el gesto del póster */
+  --color-action-hover: #70261d;
+  --color-on-action: #f2f0ea;
+  --color-strong: #0b0b0b;
+  --color-on-strong: #f2f0ea;
+
+  --color-inverse: #0b0b0b; /* paneles negros, como la pantalla del cine */
+  --color-inverse-deep: #000000;
+  --color-on-inverse: #f2f0ea;
+  --color-on-inverse-soft: #d9d5cb;
+  --color-on-inverse-muted: #b3aea3;
+
+  --color-success: #047857;
+  --shadow-frame: 0 1px 2px rgb(0 0 0 / 0.08), 0 8px 24px -8px rgb(0 0 0 / 0.25);
+}
+
+[data-brand='foro'][data-theme='dark'] {
+  --color-page: #0b0b0b; /* la sala con las luces apagadas */
+  --color-page-alt: #1a1a1a;
+  --color-surface: #1e1e1e;
+  --color-surface-raised: #242424;
+  --color-muted: #2e2e2e;
+  --color-line: #464646;
+
+  --color-ink: #ece9e1;
+  --color-heading: #f2f0ea;
+  --color-accent: #e5735d; /* borgoña aclarado: el oscuro no se lee sobre negro */
+
+  --color-action: #a23b2a; /* en oscuro el botón principal es borgoña */
+  --color-action-hover: #8c3324;
+  --color-on-action: #f7f4ec;
+  --color-strong: #f2f0ea; /* pestaña activa BLANCA sobre negro */
+  --color-on-strong: #0b0b0b;
+
+  /* Paneles borgoña: un panel negro desaparecería sobre la página negra */
+  --color-inverse: #70261d;
+  --color-inverse-deep: #3b1510;
+  --color-on-inverse: #fbf3e1;
+  --color-on-inverse-soft: #efe2c6;
+  --color-on-inverse-muted: #dcc8a3;
+
+  --color-success: #34d399;
+  --shadow-frame: 0 1px 2px rgb(0 0 0 / 0.5), 0 8px 24px -8px rgb(0 0 0 / 0.8);
+}
+
+/* Títulos del Foro: siempre en mayúsculas, como letras de cartel */
+[data-brand='foro'] :is(h1, h2, h3, .font-display) {
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
 /* Variante "dark:" para casos puntuales (p. ej. bajar el brillo de una foto).
    Por defecto Tailwind la ata a prefers-color-scheme; la atamos a data-theme
    porque el usuario puede elegir un tema distinto al del sistema. */

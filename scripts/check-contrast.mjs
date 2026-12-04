@@ -26,9 +26,16 @@ const blockAfter = (marker) => {
   return css.slice(start, css.indexOf('\n}', start))
 }
 const light = readTokens(blockAfter('@theme {'))
+const dark = readTokens(blockAfter("[data-theme='dark'] {"))
+const foro = readTokens(blockAfter("[data-brand='foro'] {"))
+const foroDark = readTokens(blockAfter("[data-brand='foro'][data-theme='dark'] {"))
+
+// Igual que la cascada de CSS: cada bloque posterior sobrescribe al anterior
 const themes = {
-  claro: light,
-  oscuro: { ...light, ...readTokens(blockAfter("[data-theme='dark'] {")) },
+  'cafetería claro': light,
+  'cafetería oscuro': { ...light, ...dark },
+  'Foro claro': { ...light, ...foro },
+  'Foro oscuro': { ...light, ...dark, ...foro, ...foroDark },
 }
 
 // ---------- Fórmulas de WCAG ----------
