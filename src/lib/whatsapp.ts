@@ -1,7 +1,15 @@
 import { business } from '../data/business'
 
-/** Mensaje general para los botones "Pedir por WhatsApp". */
-export const ORDER_MESSAGE = '¡Hola! Me gustaría hacer un pedido.'
+/**
+ * Mensaje de los botones "Pedir por WhatsApp". Las dos casas comparten número,
+ * así que la página de una sucursal la nombra: orderMessage('Foro&Café').
+ */
+export function orderMessage(branchName?: string): string {
+  return branchName ? `¡Hola! Me gustaría hacer un pedido en ${branchName}.` : '¡Hola! Me gustaría hacer un pedido.'
+}
+
+/** Mensaje general (sin sucursal). */
+export const ORDER_MESSAGE = orderMessage()
 
 /** Mensajes rápidos de la sección Contacto: un toque y el texto ya está escrito. */
 export const QUICK_MESSAGES = [

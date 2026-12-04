@@ -9,7 +9,7 @@
 // Además: corrige la rotación y ELIMINA los metadatos EXIF
 // (las fotos de celular pueden traer la ubicación GPS de quien las tomó).
 
-import { mkdir, stat } from 'node:fs/promises'
+import { mkdir, readFile, stat } from 'node:fs/promises'
 import path from 'node:path'
 import sharp from 'sharp'
 
@@ -32,11 +32,20 @@ const photos = [
   { file: 'me-2.jpeg', name: 'bebida-arte-latte' },
   { file: 'me-22.jpeg', name: 'rincon-lampara' },
   { file: 'me-5.jpeg', name: 'pintura-mujer' },
-  { file: 'me-9.jpeg', name: 'salon' },
+  { file: 'me-9.jpeg', name: 'terraza-otro-angulo' },
   { file: 'me-14.jpeg', name: 'cappuccino' },
   { file: 'me-10.jpeg', name: 'abanico' },
   { file: 'me-7.jpeg', name: 'arbol-patio' },
   { file: 'me-3.jpeg', name: 'ensalada' },
+  { file: 'me-23.jpeg', name: 'escritorio-ladrillo' },
+  { file: 'me-24.jpeg', name: 'marco-dorado' },
+  // Foro&Café (prefijo "foro-" para no chocar con nombres de la cafetería).
+  // me-foro6.jpeg no se usa: es la misma biblioteca que me-foro5, pero horizontal.
+  { file: 'me-foro2.jpeg', name: 'foro-carteles-sillon' },
+  { file: 'me-foro1.jpeg', name: 'foro-patio-barra' },
+  { file: 'me-foro3.jpeg', name: 'foro-carteles' },
+  { file: 'me-foro5.jpeg', name: 'foro-biblioteca' },
+  { file: 'me-foro4.jpeg', name: 'foro-patio-noche' },
 ]
 
 await mkdir(OUTPUT_DIR, { recursive: true })
@@ -115,6 +124,29 @@ const ogInfo = await sharp({
   .jpeg({ quality: 82, mozjpeg: true }) // JPEG: el formato que aceptan TODAS las redes
   .toFile(path.join(PUBLIC_DIR, 'og-image.jpg'))
 console.log(`✓ public/og-image.jpg  ${kb(ogInfo.size)}`)
+
+// 1b) og-foro.jpg, 1200 × 630: tarjeta del Foro (estilo póster). Negro, logo blanco y franja borgoña.
+//     Sin texto: sharp dibujaría las letras con las fuentes de ESTA computadora (Anton no está instalada).
+const FORO_BLACK = '#0b0b0b'
+const foroLogoSvg = (await readFile(LOGO_SVG, 'utf8')).replace(/fill="#FBF3E1"/i, 'fill="#F2F0EA"')
+const foroLogo = await sharp(Buffer.from(foroLogoSvg), { density: 300 }).resize({ width: 620 }).png().toBuffer()
+const foroLogoHeight = (await sharp(foroLogo).metadata()).height
+const STRIPE = { width: 150, left: OG.width - 150 - 90 }
+const ogForoInfo = await sharp({
+  create: { width: OG.width, height: OG.height, channels: 3, background: FORO_BLACK },
+})
+  .composite([
+    { input: foroLogo, left: 110, top: Math.round((OG.height - foroLogoHeight) / 2) },
+    {
+      // Franja vertical borgoña de borde a borde, como la barra de acento de la página
+      input: { create: { width: STRIPE.width, height: OG.height, channels: 3, background: BURGUNDY } },
+      left: STRIPE.left,
+      top: 0,
+    },
+  ])
+  .jpeg({ quality: 82, mozjpeg: true })
+  .toFile(path.join(PUBLIC_DIR, 'og-foro.jpg'))
+console.log(`✓ public/og-foro.jpg  ${kb(ogForoInfo.size)}`)
 
 // 2) apple-touch-icon.png, 180 × 180: el ícono si alguien "agrega a inicio" en iPhone.
 //    Cuadrado sin esquinas redondeadas: iOS las redondea solo.

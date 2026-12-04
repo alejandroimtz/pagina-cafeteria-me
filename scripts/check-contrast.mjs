@@ -26,9 +26,16 @@ const blockAfter = (marker) => {
   return css.slice(start, css.indexOf('\n}', start))
 }
 const light = readTokens(blockAfter('@theme {'))
+const dark = readTokens(blockAfter("[data-theme='dark'] {"))
+const foro = readTokens(blockAfter("[data-brand='foro'] {"))
+const foroDark = readTokens(blockAfter("[data-brand='foro'][data-theme='dark'] {"))
+
+// Igual que la cascada de CSS: cada bloque posterior sobrescribe al anterior
 const themes = {
-  claro: light,
-  oscuro: { ...light, ...readTokens(blockAfter("[data-theme='dark'] {")) },
+  'cafetería claro': light,
+  'cafetería oscuro': { ...light, ...dark },
+  'Foro claro': { ...light, ...foro },
+  'Foro oscuro': { ...light, ...dark, ...foro, ...foroDark },
 }
 
 // ---------- Fórmulas de WCAG ----------
@@ -80,6 +87,9 @@ function pairsFor(t) {
     ['anillo de foco (accent) sobre page', t.accent, t.page, UI],
     ['punto "abierto" (success) sobre surface', t.success, t.surface, UI],
     ['borde de botón secundario (heading) sobre page', t.heading, t.page, UI],
+    // Interruptor de casas: ficha con el color de cada marca, y la casa NO elegida sobre surface
+    ['interruptor: crema sobre ficha borgoña', t['brand-cafe-ink'], t['brand-cafe'], TEXT],
+    ['interruptor: blanco papel sobre ficha negra', t['brand-foro-ink'], t['brand-foro'], TEXT],
   )
   return pairs
 }
