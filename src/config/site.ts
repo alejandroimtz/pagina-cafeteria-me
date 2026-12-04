@@ -7,13 +7,22 @@ export interface NavLink {
   label: string
 }
 
-/** Cada página = un archivo HTML propio. `html` es la ruta del archivo desde la raíz del proyecto. */
+/**
+ * Cada página = un archivo HTML propio. `html` es la ruta del archivo desde la raíz del proyecto.
+ * `ogImage`: su imagen para compartir (la misma que declara su HTML en og:image).
+ */
 export const PAGES = {
-  cafe: { path: '/', html: 'index.html' },
-  foro: { path: '/foro/', html: 'foro/index.html' },
+  cafe: { path: '/', html: 'index.html', ogImage: '/og-image.jpg' },
+  foro: { path: '/foro/', html: 'foro/index.html', ogImage: '/og-foro.jpg' },
 } as const
 
 export type PageId = keyof typeof PAGES // 'cafe' | 'foro'
+
+/** Página de cada sucursal. Reforma es la casa principal: su página es la de la cafetería. */
+export const BRANCH_PAGE: Record<string, PageId> = {
+  reforma: 'cafe',
+  foro: 'foro',
+}
 
 /** Secciones de cada página (anclas #) */
 export const NAV_LINKS: Record<PageId, NavLink[]> = {
@@ -26,6 +35,7 @@ export const NAV_LINKS: Record<PageId, NavLink[]> = {
   ],
   foro: [
     { href: '#cartelera', label: 'Cartelera' },
+    { href: '#menu', label: 'Menú' },
     { href: '#galeria', label: 'Galería' },
     { href: '#visitanos', label: 'Visítanos' },
   ],

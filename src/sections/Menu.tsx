@@ -6,7 +6,21 @@ import { formatPrice } from '../lib/format'
 import { buildWhatsAppUrl } from '../lib/whatsapp'
 import type { MenuGroup, MenuItem } from '../types/menu'
 
-export function Menu() {
+interface MenuProps {
+  eyebrow: string
+  title: string
+  intro: string
+  /** Sucursal que se menciona en el mensaje de WhatsApp ("en Foro&Café"). Sin ella, mensaje general. */
+  orderBranch?: string
+  /** true (por defecto): fondo de franja. false: fondo de la página, para alternar bandas. */
+  band?: boolean
+}
+
+/**
+ * Menú con pestañas. Lo usan las dos casas con los MISMOS datos (data/menu.ts):
+ * si cambia un precio, cambia en las dos páginas.
+ */
+export function Menu({ eyebrow, title, intro, orderBranch, band = true }: MenuProps) {
   // Qué pestaña está activa (empieza en la primera: bebidas calientes)
   const [activeId, setActiveId] = useState(menu[0].id)
 
@@ -36,10 +50,10 @@ export function Menu() {
   }
 
   return (
-    <section id="menu" aria-labelledby="menu-titulo" className="bg-page-alt/60 py-16 md:py-24">
+    <section id="menu" aria-labelledby="menu-titulo" className={`py-16 md:py-24 ${band ? 'bg-page-alt/60' : ''}`}>
       <div className="mx-auto max-w-6xl px-5 md:px-8">
-        <SectionHeading eyebrow="Sala I · El menú" title="Nuestro menú" id="menu-titulo">
-          <p>Barra de espresso, tés, chais, alimentos y postres de la casa. Pide en tu mesa o por WhatsApp.</p>
+        <SectionHeading eyebrow={eyebrow} title={title} id="menu-titulo">
+          <p>{intro}</p>
         </SectionHeading>
 
         {/* ---------- Pestañas ---------- */}
@@ -94,7 +108,7 @@ export function Menu() {
 
             <div className="grid gap-6 md:grid-cols-2">
               {category.groups.map((group) => (
-                <MenuGroupCard key={group.id} group={group} />
+                <MenuGroupCard key={group.id} group={group} orderBranch={orderBranch} />
               ))}
             </div>
           </div>
@@ -105,7 +119,7 @@ export function Menu() {
 }
 
 // ---------- Tarjeta de un grupo: "Croissants", "Té"... ----------
-function MenuGroupCard({ group }: { group: MenuGroup }) {
+function MenuGroupCard({ group, orderBranch }: { group: MenuGroup; orderBranch?: string }) {
   return (
     // Doble borde: guiño a las cartas de menú impresas de antes
     <article className="border-4 border-double border-line bg-surface p-5 shadow-frame md:p-7">
@@ -114,7 +128,7 @@ function MenuGroupCard({ group }: { group: MenuGroup }) {
 
       <ul className="mt-4 divide-y divide-line/60">
         {group.items.map((item) => (
-          <MenuItemRow key={item.id} item={item} groupTitle={group.title} />
+          <MenuItemRow key={item.id} item={item} groupTitle={group.title} orderBranch={orderBranch} />
         ))}
       </ul>
     </article>
@@ -122,11 +136,17 @@ function MenuGroupCard({ group }: { group: MenuGroup }) {
 }
 
 // ---------- Un producto ----------
-function MenuItemRow({ item, groupTitle }: { item: MenuItem; groupTitle: string }) {
+interface MenuItemRowProps {
+  item: MenuItem
+  groupTitle: string
+  orderBranch?: string
+}
+
+function MenuItemRow({ item, groupTitle, orderBranch }: MenuItemRowProps) {
   const price = formatPrice(item.price)
-  const orderUrl = buildWhatsAppUrl(
-    `¡Hola! Me gustaría pedir: ${item.name} (${groupTitle}) - ${price}`,
-  )
+  // Las dos casas comparten WhatsApp: si la página es de una sucursal, el mensaje lo dice
+  const where = orderBranch ? ` en ${orderBranch}` : ''
+  const orderUrl = buildWhatsAppUrl(`¡Hola! Me gustaría pedir${where}: ${item.name} (${groupTitle}) - ${price}`)
 
   return (
     <li className="py-4">

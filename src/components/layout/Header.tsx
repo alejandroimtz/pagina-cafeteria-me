@@ -1,10 +1,15 @@
 import { useEffect, useState } from 'react'
 import { NAV_LINKS, type PageId } from '../../config/site'
-import { buildWhatsAppUrl, ORDER_MESSAGE } from '../../lib/whatsapp'
+import { getBranch } from '../../data/business'
+import { buildWhatsAppUrl, ORDER_MESSAGE, orderMessage } from '../../lib/whatsapp'
 import { ThemeToggle } from '../ui/ThemeToggle'
 import { SiteSwitch } from './SiteSwitch'
 
-const orderUrl = buildWhatsAppUrl(ORDER_MESSAGE)
+// Botón "Pedir" de cada página. Desde el Foro, el mensaje ya dice a qué sucursal va el pedido.
+const ORDER_URLS: Record<PageId, string> = {
+  cafe: buildWhatsAppUrl(ORDER_MESSAGE),
+  foro: buildWhatsAppUrl(orderMessage(getBranch('foro').name)),
+}
 
 interface HeaderProps {
   page: PageId // de qué página es este encabezado: define sus enlaces y su casa en el interruptor
@@ -12,6 +17,7 @@ interface HeaderProps {
 
 export function Header({ page }: HeaderProps) {
   const navLinks = NAV_LINKS[page]
+  const orderUrl = ORDER_URLS[page]
 
   // Estado: ¿el menú móvil está abierto?
   const [isOpen, setIsOpen] = useState(false)

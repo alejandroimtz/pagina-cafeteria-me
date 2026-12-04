@@ -11,6 +11,8 @@ import { splitFeatured, todayIn, upcomingShowings } from '../lib/cartelera'
 export function useCartelera() {
   // Leer el reloj es "impuro": se hace una vez, al montar (inicializador de useState)
   const [today] = useState(() => todayIn(new Date(), foroTimeZone))
-  const { featured, rest } = splitFeatured(upcomingShowings(showings, today))
-  return { today, featured, rest }
+  const upcoming = upcomingShowings(showings, today)
+  const { featured, rest } = splitFeatured(upcoming)
+  // upcoming (todas, en orden) es para los datos de Google; featured y rest, para la pantalla
+  return { today, upcoming, featured, rest }
 }
