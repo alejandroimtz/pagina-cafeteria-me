@@ -41,7 +41,7 @@ uv run python -m app.seed --with-samples   # carga casas, menú, galería y func
 | Apagar la base (los datos se conservan) | `docker compose down` |
 | Borrar la base y empezar de cero | `docker compose down -v` |
 
-## Rutas (solo lectura)
+## Rutas
 
 | Ruta | Devuelve |
 |---|---|
@@ -50,6 +50,10 @@ uv run python -m app.seed --with-samples   # carga casas, menú, galería y func
 | `GET /api/menu` | El menú completo |
 | `GET /api/branches/{slug}/showings` | La cartelera de una casa, de hoy en adelante |
 | `GET /api/branches/{slug}/gallery` | Las fotos de una casa |
+| `POST /api/auth/login` | Inicia sesión y deja la cookie |
+| `POST /api/auth/logout` | Cierra la sesión en el servidor |
+| `GET /api/auth/me` | Quién tiene la sesión abierta |
+| `POST /api/auth/password` | Cambia la contraseña propia |
 
 El JSON tiene la misma forma que los tipos de `src/types/`. `tests/test_content.py` lo comprueba.
 
@@ -68,5 +72,9 @@ Nunca edites una migración que ya se aplicó en otra computadora o en producci�
 - Los secretos viven en `.env`, que **nunca** se sube a git. `.env.example` es la plantilla sin secretos.
 - Las contraseñas se guardan como hash de Argon2id: no se pueden recuperar, solo reemplazar.
 - No existe ninguna cuenta por defecto: el primer dueño se crea desde la terminal.
+- La sesión va en una cookie `HttpOnly` y `SameSite=Strict` (y `Secure` en producción) y dura 12 horas.
+- Inicio de sesión: 5 fallos en 15 minutos por cuenta y red; 20 por red; 30 por cuenta.
+- **Al publicar:** el límite usa la IP del visitante. Detrás de un proxy hay que definir `FORWARDED_ALLOW_IPS`
+  con la dirección de ese proxy; si no, todos los visitantes parecerían la misma red.
 - CORS solo acepta los orígenes de `CORS_ORIGINS`. En producción, únicamente `https://`.
 - En producción (`ENVIRONMENT=production`) la documentación `/api/docs` se apaga.

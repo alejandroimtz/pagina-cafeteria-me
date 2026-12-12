@@ -1,9 +1,14 @@
 """Personas que pueden entrar al panel: el dueño y los empleados."""
 
+from typing import TYPE_CHECKING
+
 from sqlalchemy import CheckConstraint, String, false, true
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base, Timestamps
+
+if TYPE_CHECKING:  # solo para el editor: session.py ya importa este archivo y sería un círculo
+    from app.models.session import UserSession
 
 USER_ROLES = ('owner', 'employee')
 
@@ -28,6 +33,8 @@ class User(Timestamps, Base):
     is_active: Mapped[bool] = mapped_column(default=True, server_default=true())
     # true = entró con una contraseña temporal que le dio el dueño: el panel le pedirá cambiarla
     must_change_password: Mapped[bool] = mapped_column(default=False, server_default=false())
+
+    sessions: Mapped[list[UserSession]] = relationship(back_populates='user', cascade='all, delete-orphan')
 
     __table_args__ = (
         CheckConstraint(f'role IN {USER_ROLES}', name='role'),

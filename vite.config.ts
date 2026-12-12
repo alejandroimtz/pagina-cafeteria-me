@@ -235,7 +235,9 @@ export default defineConfig(({ mode }) => {
     },
     // /api → backend (uv run fastapi dev). En producción hará lo mismo el hosting (sprint 7).
     // `preview` hereda este proxy. 127.0.0.1 y no localhost: en Windows, localhost prueba antes IPv6.
-    server: { proxy: { '/api': 'http://127.0.0.1:8000' } },
+    // changeOrigin: false conserva la cabecera Host del navegador: el backend la compara con Origin
+    // para rechazar peticiones de otros sitios (CSRF).
+    server: { proxy: { '/api': { target: 'http://127.0.0.1:8000', changeOrigin: false } } },
     // `npm run preview` manda las MISMAS cabeceras que producción: así se prueban en local
     preview: { headers: securityHeaders },
   }

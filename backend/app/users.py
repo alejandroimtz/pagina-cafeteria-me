@@ -22,7 +22,10 @@ def normalize_username(username: str) -> str:
 
 
 def find_user(session: Session, username: str) -> User | None:
-    return session.scalars(select(User).where(User.username == normalize_username(username))).one_or_none()
+    username = normalize_username(username)
+    if not re.fullmatch(USERNAME_PATTERN, username):
+        return None  # con ese formato no puede existir: ni se pregunta a la base
+    return session.scalars(select(User).where(User.username == username)).one_or_none()
 
 
 def create_user(
@@ -52,3 +55,5 @@ def set_password(user: User, password: str, *, temporary: bool) -> None:
         raise UserError(problem)
     user.password_hash = hash_password(password)
     user.must_change_password = temporary
+    # Cierra todas sus sesiones: si la cambió porque alguien más entró, esa persona queda fuera
+    user.sessions.clear()

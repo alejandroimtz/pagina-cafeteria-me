@@ -5,6 +5,7 @@ un hash solo va en una dirección: ni nosotros podemos saber cuál era.
 """
 
 import unicodedata
+from threading import BoundedSemaphore
 
 from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerificationError
@@ -34,6 +35,9 @@ _OBVIOUS = {
 # Argon2id con los parámetros recomendados por la librería (RFC 9106). Es LENTO y usa mucha memoria a
 # propósito: a una persona no le importa esperar 50 ms, pero a quien prueba millones de claves sí.
 _hasher = PasswordHasher()
+# Cada cálculo usa 64 MB: con un máximo de 4 a la vez, muchos intentos juntos hacen fila
+# en lugar de agotar la memoria del servidor.
+_slots = BoundedSemaphore(4)
 
 
 def _normalize(password: str) -> str:
@@ -45,7 +49,8 @@ def _normalize(password: str) -> str:
 def hash_password(password: str) -> str:
     """Cada llamada da un resultado distinto: incluye una "sal" aleatoria. Así, dos personas con la
     misma contraseña tienen hashes diferentes y no sirven las tablas precalculadas."""
-    return _hasher.hash(_normalize(password))
+    with _slots:
+        return _hasher.hash(_normalize(password))
 
 
 # Hash de relleno, para cuando el usuario no existe (ver verify_password)
@@ -61,7 +66,8 @@ def verify_password(password: str, password_hash: str | None) -> bool:
     if len(password) > MAX_LENGTH:
         return False
     try:
-        matches = _hasher.verify(password_hash or _DUMMY_HASH, _normalize(password))
+        with _slots:
+            matches = _hasher.verify(password_hash or _DUMMY_HASH, _normalize(password))
     except VerificationError, InvalidHashError:
         return False
     return matches and password_hash is not None
