@@ -3,12 +3,17 @@
 Desarrollo:  uv run fastapi dev app/main.py   →  http://localhost:8000/api/docs
 """
 
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
+import logging
 
-from app.api import health
+from fastapi import FastAPI, Request, status
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from sqlalchemy.exc import OperationalError
+
+from app.api import content, health
 from app.config import get_settings
 
+logger = logging.getLogger(__name__)
 settings = get_settings()
 
 app = FastAPI(
@@ -31,5 +36,17 @@ app.add_middleware(
     allow_credentials=False,
 )
 
+
+@app.exception_handler(OperationalError)
+def database_unavailable(_request: Request, error: OperationalError) -> JSONResponse:
+    """Base apagada o inalcanzable, en CUALQUIER ruta: 503 sin detalles; el detalle va al log."""
+    # exc_info explícito: FastAPI ejecuta esta función en otro hilo, donde logger.exception no ve el error
+    logger.error('La base de datos no responde', exc_info=error)
+    return JSONResponse(
+        {'detail': 'Servicio no disponible por el momento'}, status.HTTP_503_SERVICE_UNAVAILABLE
+    )
+
+
 # Todas las rutas cuelgan de /api: así el sitio y la API pueden compartir dominio sin chocar
 app.include_router(health.router, prefix='/api')
+app.include_router(content.router, prefix='/api')

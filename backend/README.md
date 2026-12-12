@@ -38,6 +38,18 @@ uv run python -m app.seed --with-samples   # carga casas, menú, galería y func
 | Apagar la base (los datos se conservan) | `docker compose down` |
 | Borrar la base y empezar de cero | `docker compose down -v` |
 
+## Rutas (solo lectura)
+
+| Ruta | Devuelve |
+|---|---|
+| `GET /api/health` | Estado de la API y de la base |
+| `GET /api/branches` | Las casas, con dirección y horarios |
+| `GET /api/menu` | El menú completo |
+| `GET /api/branches/{slug}/showings` | La cartelera de una casa, de hoy en adelante |
+| `GET /api/branches/{slug}/gallery` | Las fotos de una casa |
+
+El JSON tiene la misma forma que los tipos de `src/types/`. `tests/test_content.py` lo comprueba.
+
 ## Cambiar la estructura de la base (migraciones)
 
 1. Edita el modelo en `app/models/`.

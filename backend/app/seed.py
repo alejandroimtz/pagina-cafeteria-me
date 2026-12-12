@@ -15,12 +15,12 @@ import json
 import sys
 from pathlib import Path
 from typing import Any
-from zoneinfo import ZoneInfo
 
 from sqlalchemy import delete, select
 from sqlalchemy.exc import OperationalError, ProgrammingError
 from sqlalchemy.orm import Session
 
+from app.clock import today_in
 from app.config import get_settings
 from app.db import SessionLocal
 from app.models import (
@@ -175,8 +175,7 @@ def seed_content(session: Session, data: Json) -> list[str]:
 def seed_samples(session: Session, data: Json) -> str:
     """Renueva las funciones de ejemplo con fechas desde HOY. Las reales no se tocan."""
     branch = get_branch(session, 'foro')
-    # "Hoy" en Tehuacán, no en el servidor (que en la nube suele estar en UTC)
-    today = dt.datetime.now(ZoneInfo(branch.time_zone)).date()
+    today = today_in(branch.time_zone)
 
     session.execute(delete(Showing).where(Showing.is_sample))
     showings = [build_sample_showing(item, branch, today) for item in data['sampleShowings']]
