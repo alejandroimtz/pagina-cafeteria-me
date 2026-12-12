@@ -5,8 +5,10 @@ import { useTheme } from '../../hooks/useTheme'
  * de pantalla si está activado ("Modo oscuro, botón, presionado").
  * El nombre NO cambia; lo que cambia es su estado. Así no se anuncia algo confuso
  * como "Modo claro" cuando en realidad estás en modo oscuro.
+ *
+ * onInverse: versión crema, para ponerlo sobre un panel borgoña.
  */
-export function ThemeToggle({ className = '' }: { className?: string }) {
+export function ThemeToggle({ onInverse = false }: { onInverse?: boolean }) {
   const { theme, toggle } = useTheme()
   const isDark = theme === 'dark'
 
@@ -19,7 +21,11 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
       title={isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
       // group: permite que el ícono (hijo) reaccione al hover/focus del botón (padre)
       // active:scale-90: al tocar en el celular (donde no existe "hover") el botón se hunde un poco
-      className={`group inline-flex size-11 items-center justify-center rounded-full text-heading transition duration-200 hover:bg-muted focus-visible:bg-muted active:scale-90 ${className}`}
+      className={`group inline-flex size-11 items-center justify-center rounded-full transition duration-200 active:scale-90 ${
+        onInverse
+          ? 'text-on-inverse hover:bg-inverse-deep focus-visible:bg-inverse-deep'
+          : 'text-heading hover:bg-muted focus-visible:bg-muted'
+      }`}
     >
       {/* Muestra lo que verás AL PRESIONAR: luna en claro, sol en oscuro.
           Al pasar el puntero (o llegar con Tab): el sol gira; la luna se inclina. */}

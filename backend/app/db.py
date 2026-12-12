@@ -19,6 +19,8 @@ engine = create_engine(
     pool_pre_ping=True,
     # Si la base no responde en 5 s, se rinde (y /api/health contesta 503) en vez de colgarse
     connect_args={'connect_timeout': 5},
+    # Los errores no copian los valores que se querían guardar (nombres, hashes): terminan en logs
+    hide_parameters=True,
 )
 
 SessionLocal = sessionmaker(engine, expire_on_commit=False)

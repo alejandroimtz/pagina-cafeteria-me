@@ -5,12 +5,15 @@ Desarrollo:  uv run fastapi dev app/main.py   →  http://localhost:8000/api/doc
 
 import logging
 
-from fastapi import FastAPI, Request, status
+from fastapi import Depends, FastAPI, Request, status
+from fastapi.encoders import jsonable_encoder
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import OperationalError
 
-from app.api import content, health
+from app.api import auth, content, health, users
+from app.api.deps import reject_foreign_origin
 from app.config import get_settings
 
 logger = logging.getLogger(__name__)
@@ -24,11 +27,12 @@ app = FastAPI(
     docs_url='/api/docs' if settings.is_development else None,
     openapi_url='/api/openapi.json' if settings.is_development else None,
     redoc_url=None,
+    dependencies=[Depends(reject_foreign_origin)],  # en TODAS las rutas, también en las futuras
 )
 
 # CORS: el navegador solo deja que una página llame a la API si su origen está en esta lista.
-# Lista cerrada (nunca "*") y, por ahora, solo lectura: los métodos para escribir
-# llegarán en el sprint 4, junto con el inicio de sesión.
+# Lista cerrada (nunca "*"), solo lectura y sin cookies: el panel no necesita CORS, porque vive en
+# el mismo dominio que la API. Así, desde otro dominio solo se puede leer lo que ya es público.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,
@@ -47,6 +51,19 @@ def database_unavailable(_request: Request, error: OperationalError) -> JSONResp
     )
 
 
+@app.exception_handler(RequestValidationError)
+def invalid_request(_request: Request, error: RequestValidationError) -> JSONResponse:
+    """422 sin repetir lo recibido: por defecto FastAPI lo incluye, y ahí puede venir una contraseña."""
+    details = [{key: item[key] for key in ('type', 'loc', 'msg')} for item in error.errors()]
+    return JSONResponse(
+        {'detail': jsonable_encoder(details)},
+        status.HTTP_422_UNPROCESSABLE_CONTENT,
+        headers={'Cache-Control': 'no-store'},
+    )
+
+
 # Todas las rutas cuelgan de /api: así el sitio y la API pueden compartir dominio sin chocar
 app.include_router(health.router, prefix='/api')
 app.include_router(content.router, prefix='/api')
+app.include_router(auth.router, prefix='/api')
+app.include_router(users.router, prefix='/api')

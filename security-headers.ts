@@ -26,7 +26,7 @@ function buildCsp(scriptHashes: string[]): string {
     'frame-src https://www.google.com', // único externo: el mapa de Google embebido
     "object-src 'none'", // nada de <object>/<embed> (Flash y similares)
     "base-uri 'self'", // impide que un <base> inyectado cambie a dónde apuntan los enlaces
-    "form-action 'none'", // no hay formularios en el sitio
+    "form-action 'none'", // los formularios del panel se envían con fetch; ninguno navega a otra dirección
     "frame-ancestors 'none'", // nadie puede meter NUESTRA página en un iframe (clickjacking)
   ].join('; ')
 }
