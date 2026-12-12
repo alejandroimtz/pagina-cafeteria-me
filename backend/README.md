@@ -34,6 +34,9 @@ uv run python -m app.seed --with-samples   # carga casas, menú, galería y func
 | Cargar los datos iniciales (no pisa lo que ya exista) | `uv run python -m app.seed` |
 | Renovar las funciones de ejemplo (solo desarrollo) | `uv run python -m app.seed --with-samples` |
 | Regenerar `seed_data.json` desde `src/data/` (en la raíz) | `npm run seed:export` |
+| Crear una cuenta de dueño | `uv run python -m app.manage create-owner` |
+| Restablecer una contraseña olvidada | `uv run python -m app.manage reset-password` |
+| Ver las cuentas | `uv run python -m app.manage list-users` |
 | ¿En qué migración está la base? | `uv run alembic current` |
 | Apagar la base (los datos se conservan) | `docker compose down` |
 | Borrar la base y empezar de cero | `docker compose down -v` |
@@ -63,5 +66,7 @@ Nunca edites una migración que ya se aplicó en otra computadora o en producci�
 ## Seguridad
 
 - Los secretos viven en `.env`, que **nunca** se sube a git. `.env.example` es la plantilla sin secretos.
+- Las contraseñas se guardan como hash de Argon2id: no se pueden recuperar, solo reemplazar.
+- No existe ninguna cuenta por defecto: el primer dueño se crea desde la terminal.
 - CORS solo acepta los orígenes de `CORS_ORIGINS`. En producción, únicamente `https://`.
 - En producción (`ENVIRONMENT=production`) la documentación `/api/docs` se apaga.
