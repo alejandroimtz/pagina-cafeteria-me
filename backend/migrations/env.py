@@ -37,7 +37,8 @@ def run_migrations_offline() -> None:
 
 def run_migrations_online() -> None:
     # NullPool: Alembic se conecta, migra y sale; no necesita un grupo de conexiones
-    engine = create_engine(database_url(), poolclass=pool.NullPool)
+    # connect_timeout: si la base está apagada, avisa en segundos en vez de quedarse esperando minutos
+    engine = create_engine(database_url(), poolclass=pool.NullPool, connect_args={'connect_timeout': 5})
     with engine.connect() as connection:
         context.configure(connection=connection, target_metadata=target_metadata)
         with context.begin_transaction():

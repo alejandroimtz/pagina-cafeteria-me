@@ -17,6 +17,7 @@ cp .env.example .env    # y cambia la contraseña en POSTGRES_PASSWORD y en DATA
 uv sync                 # instala Python 3.14 y las dependencias en .venv/
 docker compose up -d    # enciende PostgreSQL (puerto 5433, solo accesible desde tu computadora)
 uv run alembic upgrade head   # crea las tablas
+uv run python -m app.seed --with-samples   # carga casas, menú, galería y funciones de ejemplo
 ```
 
 ## Día a día
@@ -30,6 +31,9 @@ uv run alembic upgrade head   # crea las tablas
 | Revisar el código | `uv run ruff check .` |
 | Formatear el código | `uv run ruff format .` |
 | Aplicar las migraciones pendientes | `uv run alembic upgrade head` |
+| Cargar los datos iniciales (no pisa lo que ya exista) | `uv run python -m app.seed` |
+| Renovar las funciones de ejemplo (solo desarrollo) | `uv run python -m app.seed --with-samples` |
+| Regenerar `seed_data.json` desde `src/data/` (en la raíz) | `npm run seed:export` |
 | ¿En qué migración está la base? | `uv run alembic current` |
 | Apagar la base (los datos se conservan) | `docker compose down` |
 | Borrar la base y empezar de cero | `docker compose down -v` |
