@@ -1,0 +1,125 @@
+/* ==========================================================
+   ESTILOS PROPIOS DEL PANEL
+   Solo los importa src/pages/panel/main.tsx: las páginas públicas no los descargan.
+   Aquí va únicamente lo que sería ilegible como clases de Tailwind: el marco de los retratos y los movimientos.
+   @layer components: las clases de Tailwind (capa utilities) siempre le ganan a estas.
+
+   El movimiento usa transform, opacity y clip-path: ninguno obliga a recalcular la página. "Reducir movimiento" ya lo apaga styles/index.css.
+   ========================================================== */
+@layer components {
+  /* ---------- Retrato (iniciales de cada cuenta, enmarcadas) ---------- */
+  .retrato {
+    --oro: #c9a15a; /* dorado de marco antiguo */
+    box-shadow:
+      inset 0 0 0 2px var(--oro),
+      inset 0 0 0 5px #451610,
+      inset 0 0 0 6px var(--oro),
+      0 4px 10px -3px rgb(0 0 0 / 0.45);
+  }
+
+  /* ---------- Marca de agua de la entrada: se extiende hacia abajo hasta formar el ME ---------- */
+  .marca-de-agua {
+    animation: extender 1.6s cubic-bezier(0.5, 0, 0.2, 1) 0.15s backwards;
+  }
+
+  /* ---------- Respuestas a lo que hace la persona ---------- */
+  .vapor path {
+    animation: vapor 2.4s ease-in-out 3; /* 3 veces y se detiene: nada se mueve sin parar */
+  }
+  .vapor path:nth-child(2) {
+    animation-delay: 0.35s;
+  }
+  .vapor path:nth-child(3) {
+    animation-delay: 0.7s;
+  }
+
+  .aparece {
+    animation: aparece 0.35s ease-out both;
+  }
+  .aparece-tarde {
+    animation: aparece 0.3s ease-out 0.25s both; /* si carga rápido, ni se alcanza a ver */
+  }
+  .error-aviso {
+    animation: negar 0.4s ease-in-out;
+  }
+  .cambio-hecho {
+    animation: destello 1.6s ease-out;
+  }
+  .palomita path {
+    stroke-dasharray: 24;
+    animation: trazar 0.35s ease-out both;
+  }
+
+  dialog.ventana[open] {
+    animation: ventana 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+  }
+  dialog.ventana::backdrop {
+    animation: aparece-fondo 0.28s ease-out both;
+  }
+}
+
+/* inset(arriba derecha abajo izquierda): empieza recortado por completo desde abajo */
+@keyframes extender {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes vapor {
+  0%,
+  100% {
+    opacity: 0.9;
+    transform: none;
+  }
+  50% {
+    opacity: 0.25;
+    transform: translateY(-4px);
+  }
+}
+@keyframes aparece {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes aparece-fondo {
+  from {
+    opacity: 0;
+  }
+}
+/* Como decir "no" con la cabeza */
+@keyframes negar {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+@keyframes destello {
+  from {
+    background-color: var(--color-muted);
+    outline: 2px solid var(--color-accent);
+  }
+  to {
+    outline: 2px solid transparent;
+  }
+}
+@keyframes trazar {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ventana {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+}

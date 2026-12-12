@@ -1,14 +1,18 @@
 import { useCallback, useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { SkipLink } from '../../components/layout/SkipLink'
 import { Button } from '../../components/ui/Button'
-import { LogoMark } from '../../components/ui/LogoMark'
 import { Notice } from '../../components/ui/Notice'
-import { ThemeToggle } from '../../components/ui/ThemeToggle'
+import { SteamingCup } from '../../components/ui/SteamingCup'
 import { SessionLostContext } from '../../context/session'
-import { useRequest } from '../../hooks/useRequest'
+import { usePanelView } from '../../hooks/usePanelView'
 import { ApiError, panelApi } from '../../lib/panelApi'
 import { Accounts } from '../../sections/panel/Accounts'
+import { EntryLayout } from '../../sections/panel/EntryLayout'
+import { Home } from '../../sections/panel/Home'
 import { LoginForm } from '../../sections/panel/LoginForm'
+import { LogoutButton } from '../../sections/panel/LogoutButton'
+import { PanelShell } from '../../sections/panel/PanelShell'
 import { PasswordForm } from '../../sections/panel/PasswordForm'
 import type { Me } from '../../types/panel'
 
@@ -42,7 +46,6 @@ export function PanelPage() {
     }
   }, [])
 
-  const enter = (me: Me) => setState({ status: 'inside', me })
   // Solo cuenta si estaba dentro: equivocarse de contraseña al entrar también es un 401
   const sessionLost = useCallback(
     () =>
@@ -52,95 +55,78 @@ export function PanelPage() {
     [],
   )
 
+  /** Pasa de la entrada (login o contraseña temporal) a la pantalla que sigue. */
+  function enter(me: Me) {
+    // flushSync: la pantalla nueva ya existe en la línea siguiente, y el foco puede ir a ella.
+    // Sin esto, quien usa teclado o lector de pantalla se quedaría en un formulario que ya no está.
+    flushSync(() => setState({ status: 'inside', me }))
+    document.getElementById('contenido')?.focus({ preventScroll: true })
+    scrollTo({ top: 0, behavior: 'instant' })
+  }
+
+  const leave = () => setState({ status: 'guest', notice: 'Saliste del panel.' })
+
   return (
     <SessionLostContext value={sessionLost}>
       <SkipLink />
-      <header className="border-b border-line bg-surface">
-        <div className="mx-auto flex min-h-16 max-w-4xl items-center gap-3 px-5 md:px-8">
-          <LogoMark className="h-5 w-auto text-heading" />
-          <span className="font-display text-lg font-semibold text-heading">Panel</span>
-          <a
-            href="/"
-            className="ml-auto inline-flex min-h-11 items-center text-sm font-medium text-accent underline-offset-4 hover:underline"
-          >
-            Ver sitio
-          </a>
-          <ThemeToggle />
-          {state.status === 'inside' && (
-            <LogoutButton onLogout={() => setState({ status: 'guest', notice: 'Saliste del panel.' })} />
-          )}
-        </div>
-      </header>
-
-      <main id="contenido" tabIndex={-1} className="mx-auto max-w-4xl px-5 py-10 outline-none md:px-8 md:py-14">
-        {state.status === 'loading' && <p role="status">Abriendo el panel…</p>}
-        {state.status === 'unavailable' && (
-          <div className="space-y-4">
-            <h1 className="text-3xl font-semibold">No pudimos abrir el panel</h1>
+      {state.status === 'loading' && (
+        <main id="contenido" className="grid min-h-dvh place-items-center">
+          <p role="status" className="aparece-tarde text-center">
+            <SteamingCup className="mx-auto mb-4 size-20 text-accent" />
+            Abriendo el panel…
+          </p>
+        </main>
+      )}
+      {state.status === 'unavailable' && (
+        <EntryLayout>
+          <h1 className="text-4xl font-semibold">No pudimos abrir el panel</h1>
+          <div className="mt-6 space-y-6">
             <Notice kind="error">{state.message}</Notice>
             <Button onClick={() => void currentState().then(setState)}>Volver a intentar</Button>
           </div>
-        )}
-        {state.status === 'guest' && <LoginForm notice={state.notice} onLogin={enter} />}
-        {state.status === 'inside' && <Inside me={state.me} onChanged={enter} />}
-      </main>
+        </EntryLayout>
+      )}
+      {state.status === 'guest' && (
+        <EntryLayout>
+          <LoginForm notice={state.notice} onLogin={enter} />
+        </EntryLayout>
+      )}
+      {state.status === 'inside' &&
+        (state.me.mustChangePassword ? (
+          <EntryLayout action={<LogoutButton onLogout={leave} />}>
+            <h1 className="text-4xl font-semibold md:text-5xl">Elige tu contraseña</h1>
+            <p className="mt-3 text-lg">
+              Hola, {state.me.fullName}. La que tienes es temporal y alguien más la conoce. Cámbiala para continuar.
+            </p>
+            <PasswordForm me={state.me} onChanged={enter} />
+          </EntryLayout>
+        ) : (
+          <Inside me={state.me} onChanged={(me) => setState({ status: 'inside', me })} onLogout={leave} />
+        ))}
     </SessionLostContext>
   )
 }
 
-function LogoutButton({ onLogout }: { onLogout: () => void }) {
-  const { pending, error, run } = useRequest()
-
-  function handleClick() {
-    void run(async () => {
-      await panelApi.logout()
-      onLogout()
-    })
-  }
-
-  return (
-    <>
-      {/* Si falla NO se finge que salió: la sesión seguiría abierta en el servidor */}
-      {error && (
-        <span role="alert" className="text-sm font-medium text-accent">
-          No se pudo
-        </span>
-      )}
-      <Button variant="small" disabled={pending} onClick={handleClick}>
-        Salir
-      </Button>
-    </>
-  )
+interface InsideProps {
+  me: Me
+  onChanged: (me: Me) => void
+  onLogout: () => void
 }
 
-function Inside({ me, onChanged }: { me: Me; onChanged: (me: Me) => void }) {
-  if (me.mustChangePassword) {
-    return (
-      <section aria-labelledby="temporal-titulo">
-        <h1 id="temporal-titulo" className="text-3xl font-semibold">
-          Elige tu contraseña
-        </h1>
-        <p className="mt-2 max-w-xl">
-          Hola, {me.fullName}. La que tienes es temporal y alguien más la conoce. Cámbiala para continuar.
-        </p>
-        <PasswordForm me={me} onChanged={onChanged} />
-      </section>
-    )
-  }
+function Inside({ me, onChanged, onLogout }: InsideProps) {
+  const { views, current } = usePanelView(me.role)
 
   return (
-    <div className="space-y-14">
-      <div>
-        <h1 className="text-4xl font-semibold wrap-anywhere">Hola, {me.fullName}</h1>
-        <p className="mt-2 max-w-xl">Pronto podrás editar aquí la cartelera, el menú, los horarios y las fotos.</p>
-      </div>
-      {me.role === 'owner' && <Accounts me={me} />}
-      <section aria-labelledby="mi-contrasena-titulo">
-        <h2 id="mi-contrasena-titulo" className="text-3xl font-semibold">
-          Mi contraseña
-        </h2>
-        <PasswordForm me={me} onChanged={onChanged} />
-      </section>
-    </div>
+    <PanelShell me={me} views={views} current={current} onLogout={onLogout}>
+      {current.id === 'inicio' && <Home me={me} />}
+      {current.id === 'cuentas' && <Accounts me={me} />}
+      {current.id === 'contrasena' && (
+        <>
+          <h1 className="text-4xl font-semibold md:text-5xl">Mi contraseña</h1>
+          <p className="mt-3 max-w-xl text-lg">Al cambiarla se cierra tu sesión en los demás dispositivos.</p>
+          <PasswordForm me={me} onChanged={onChanged} />
+        </>
+      )}
+    </PanelShell>
   )
 }

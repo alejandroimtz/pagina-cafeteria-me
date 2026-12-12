@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Button } from '../../components/ui/Button'
 import { Dialog } from '../../components/ui/Dialog'
+import { Icon } from '../../components/ui/Icon'
 import type { NewPassword } from '../../types/panel'
 
 /** Enseña la contraseña temporal. Escape no la cierra: perderla obligaría a generar otra. */
@@ -17,11 +18,16 @@ export function NewPasswordDialog({ result, onClose }: { result: NewPassword; on
   }
 
   return (
-    <Dialog title={`Contraseña temporal de ${result.user.fullName}`} onClose={onClose} dismissable={false}>
+    <Dialog
+      title={`Contraseña temporal de ${result.user.fullName}`}
+      icon="key"
+      onClose={onClose}
+      dismissable={false}
+    >
       <p className="mt-3">
         Usuario: <strong className="wrap-anywhere">{result.user.username}</strong>
       </p>
-      <p className="mt-3 bg-surface p-4 text-center font-mono text-lg font-semibold wrap-anywhere ring-1 ring-line select-all">
+      <p className="mt-3 bg-surface p-4 text-center font-mono text-lg font-semibold wrap-anywhere outline-2 -outline-offset-4 outline-line outline-dashed select-all">
         {result.temporaryPassword}
       </p>
       <p className="mt-3 text-sm">
@@ -29,7 +35,11 @@ export function NewPasswordDialog({ result, onClose }: { result: NewPassword; on
         por una suya.
       </p>
       <div className="mt-5 flex flex-wrap gap-3">
-        <Button onClick={() => void copy()}>{copied ? 'Copiada' : 'Copiar'}</Button>
+        <Button onClick={() => void copy()}>
+          {/* key: al copiar, la palomita es un ícono nuevo y se dibuja con su trazo */}
+          <Icon key={String(copied)} name={copied ? 'check' : 'copy'} className={copied ? 'palomita size-5' : 'size-5'} />
+          {copied ? 'Copiada' : 'Copiar'}
+        </Button>
         <Button variant="secondary" onClick={onClose}>
           Ya la guardé
         </Button>
