@@ -4,7 +4,7 @@ import logging
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 
-from app.api.deps import CurrentUser, SessionDep, SessionToken, cookie_name
+from app.api.deps import CurrentUser, SessionDep, SessionToken, cookie_name, no_store
 from app.auth import (
     SESSION_LIFETIME,
     WINDOW,
@@ -19,11 +19,6 @@ from app.schemas.auth import LoginIn, MeOut, PasswordChangeIn
 from app.users import UserError, set_password
 
 logger = logging.getLogger(__name__)
-
-
-def no_store(response: Response) -> None:
-    """Que ningún caché guarde respuestas con datos de la cuenta."""
-    response.headers['Cache-Control'] = 'no-store'
 
 
 router = APIRouter(prefix='/auth', tags=['Sesión'], dependencies=[Depends(no_store)])

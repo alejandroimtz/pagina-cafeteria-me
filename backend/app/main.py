@@ -12,7 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import OperationalError
 
-from app.api import auth, content, health
+from app.api import auth, content, health, users
 from app.api.deps import reject_foreign_origin
 from app.config import get_settings
 
@@ -66,3 +66,4 @@ def invalid_request(_request: Request, error: RequestValidationError) -> JSONRes
 app.include_router(health.router, prefix='/api')
 app.include_router(content.router, prefix='/api')
 app.include_router(auth.router, prefix='/api')
+app.include_router(users.router, prefix='/api')

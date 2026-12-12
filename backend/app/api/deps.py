@@ -3,7 +3,7 @@
 from typing import Annotated
 from urllib.parse import urlsplit
 
-from fastapi import Depends, HTTPException, Path, Request, status
+from fastapi import Depends, HTTPException, Path, Request, Response, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -54,7 +54,35 @@ def current_user(session: SessionDep, token: SessionToken) -> User:
     return user
 
 
+# Tres niveles de permiso. Cada uno exige el anterior:
+#   CurrentUser → tiene sesión. Solo para /api/auth (ver quién soy, cambiar mi contraseña)
+#   PanelUser   → además ya cambió su contraseña temporal. Para editar contenido (sprint 5)
+#   OwnerUser   → además es dueño. Para administrar cuentas
 CurrentUser = Annotated[User, Depends(current_user)]
+
+
+def panel_user(user: CurrentUser) -> User:
+    if user.must_change_password:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, 'Cambia tu contraseña temporal para continuar')
+    return user
+
+
+PanelUser = Annotated[User, Depends(panel_user)]
+
+
+def owner_user(user: PanelUser) -> User:
+    # 401 = no sé quién eres; 403 = sé quién eres, pero no tienes permiso
+    if user.role != 'owner':
+        raise HTTPException(status.HTTP_403_FORBIDDEN, 'Solo el dueño puede hacer esto')
+    return user
+
+
+OwnerUser = Annotated[User, Depends(owner_user)]
+
+
+def no_store(response: Response) -> None:
+    """Que ningún caché guarde respuestas con datos de las cuentas."""
+    response.headers['Cache-Control'] = 'no-store'
 
 
 def reject_foreign_origin(request: Request) -> None:

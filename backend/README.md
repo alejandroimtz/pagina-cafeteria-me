@@ -54,6 +54,14 @@ uv run python -m app.seed --with-samples   # carga casas, menú, galería y func
 | `POST /api/auth/logout` | Cierra la sesión en el servidor |
 | `GET /api/auth/me` | Quién tiene la sesión abierta |
 | `POST /api/auth/password` | Cambia la contraseña propia |
+| `GET /api/users` | Todas las cuentas (solo dueño) |
+| `POST /api/users` | Crea una cuenta con contraseña temporal (solo dueño) |
+| `PATCH /api/users/{username}` | Cambia nombre, rol o activa/desactiva (solo dueño) |
+| `POST /api/users/{username}/reset-password` | Da una contraseña temporal nueva (solo dueño) |
+
+**Para proteger una ruta nueva**, pide uno de estos en sus parámetros o en su router (`app/api/deps.py`):
+`CurrentUser` (tiene sesión), `PanelUser` (además ya cambió su contraseña temporal) u `OwnerUser` (además es dueño).
+Una prueba recorre todas las rutas y falla si alguna queda abierta sin estar en la lista de públicas.
 
 El JSON tiene la misma forma que los tipos de `src/types/`. `tests/test_content.py` lo comprueba.
 

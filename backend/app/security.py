@@ -4,6 +4,7 @@ Se guarda un HASH, no la contraseña cifrada. Cifrar es reversible (quien tenga 
 un hash solo va en una dirección: ni nosotros podemos saber cuál era.
 """
 
+import secrets
 import unicodedata
 from threading import BoundedSemaphore
 
@@ -76,6 +77,16 @@ def verify_password(password: str, password_hash: str | None) -> bool:
 def needs_rehash(password_hash: str) -> bool:
     """true si se creó con parámetros viejos: al iniciar sesión se aprovecha para renovarlo."""
     return _hasher.check_needs_rehash(password_hash)
+
+
+# Sin 0/o, 1/l/i ni vocales: se puede dictar por teléfono sin confusiones y no forma palabras
+_TEMPORARY_ALPHABET = 'bcdfghjkmnpqrstvwxyz23456789'
+
+
+def temporary_password() -> str:
+    """Contraseña al azar, como "k7mw-p3xq-9tbd-hz4r". secrets y no random: random es predecible."""
+    groups = (''.join(secrets.choice(_TEMPORARY_ALPHABET) for _ in range(4)) for _ in range(4))
+    return '-'.join(groups)
 
 
 def password_problem(password: str, username: str) -> str | None:
