@@ -18,6 +18,12 @@ export const PAGES = {
 
 export type PageId = keyof typeof PAGES // 'cafe' | 'foro'
 
+/**
+ * Panel de administración. Va aparte de PAGES a propósito: no es una página pública, así que
+ * no debe salir en el sitemap ni en el interruptor de casas.
+ */
+export const PANEL = { path: '/panel/', html: 'panel/index.html' } as const
+
 /** Página de cada sucursal. Reforma es la casa principal: su página es la de la cafetería. */
 export const BRANCH_PAGE: Record<string, PageId> = {
   reforma: 'cafe',

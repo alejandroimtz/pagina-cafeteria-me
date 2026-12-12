@@ -5,7 +5,7 @@ import { resolve } from 'node:path'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import { buildSecurityHeaders, toHeadersFile } from './security-headers.ts'
 import { HERO_IMAGE, IMAGE_WIDTHS } from './src/config/images.ts'
-import { PAGES } from './src/config/site.ts'
+import { PAGES, PANEL } from './src/config/site.ts'
 import { THEME_INIT_SCRIPT } from './src/config/theme.ts'
 
 /**
@@ -39,7 +39,7 @@ function themeInitScript(): Plugin {
  */
 function trailingSlashRedirect(): Plugin {
   // string[] (y no '/' | '/foro/'): así includes() acepta cualquier ruta que llegue al servidor
-  const pagePaths: string[] = Object.values(PAGES).map((page) => page.path)
+  const pagePaths: string[] = [...Object.values(PAGES), PANEL].map((page) => page.path)
   return {
     name: 'mientras-espero:trailing-slash',
     configurePreviewServer(server) {
@@ -219,7 +219,7 @@ export default defineConfig(({ mode }) => {
     build: {
       rolldownOptions: {
         input: Object.fromEntries(
-          Object.entries(PAGES).map(([id, page]) => [id, resolve(import.meta.dirname, page.html)]),
+          Object.entries({ ...PAGES, panel: PANEL }).map(([id, page]) => [id, resolve(import.meta.dirname, page.html)]),
         ),
         // El código que comparten las páginas (React, componentes comunes) va en un archivo
         // aparte; el navegador lo descarga una vez y lo reutiliza al pasar de una página a otra.

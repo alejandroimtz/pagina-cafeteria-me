@@ -39,6 +39,9 @@ npm run dev        # servidor de desarrollo en http://localhost:5173
 Para ver la cartelera y los datos de la base, enciende también la API en otra terminal
 (pasos en [`backend/README.md`](backend/README.md)). Vite le reenvía todo lo que empiece con `/api`.
 
+El **panel de administración** está en http://localhost:5173/panel/. La primera cuenta se crea desde la
+terminal (`create-owner`, en [`backend/README.md`](backend/README.md)).
+
 **Si la API no responde**, el menú, los horarios y la galería usan los datos que trae el propio sitio.
 La cartelera muestra un aviso, porque una función vieja o inventada sería peor que ninguna.
 
@@ -135,6 +138,7 @@ vite.config.ts       Plugins propios: robots.txt, sitemap.xml, preload de la fot
 - `robots.txt` y `sitemap.xml` se generan al compilar con la URL del sitio.
 
 ### Seguridad
+- Panel con sesión en cookie `HttpOnly`, contraseñas en Argon2id, límite de intentos y permisos revisados en el servidor.
 - Ningún secreto en el frontend. Los `.env` con datos privados están en `.gitignore`.
 - **Content-Security-Policy estricta**, sin `'unsafe-inline'`: solo se permiten recursos propios y el mapa de Google. Se probó que bloquea scripts inyectados.
 - HSTS, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` y `Cross-Origin-Opener-Policy`, definidas en [`security-headers.ts`](security-headers.ts).
@@ -159,7 +163,7 @@ Después del preload y del tamaño de 720 px, la foto principal tarda **≈ 2.5 
 - [ ] Contenido por confirmar con la cafetería: historia de "Nosotros", frase del Inicio, enlace de Uber Eats
 
 **Ideas para la versión 2:**
-- Panel de administración para que el dueño edite precios y menú (FastAPI + PostgreSQL)
+- Panel de administración (en curso): ya tiene inicio de sesión y cuentas; falta editar el contenido
 - Carrito de pedidos en la web
 - Pagos en línea
 - Visor de fotos ampliadas en la galería
