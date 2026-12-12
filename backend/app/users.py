@@ -4,8 +4,8 @@ las reglas están aquí UNA vez y nadie puede saltárselas.
 
 import re
 
-from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy import inspect, select
+from sqlalchemy.orm import Session, object_session
 
 from app.models import User
 from app.models.user import USER_ROLES, USERNAME_PATTERN
@@ -58,6 +58,11 @@ def set_password(user: User, password: str, *, temporary: bool) -> None:
     """temporary=True: se la puso otra persona, así que tendrá que cambiarla al entrar."""
     if problem := password_problem(password, user.username):
         raise UserError(problem)
+    session = object_session(user)
+    if session and inspect(user).persistent:  # una cuenta nueva aún no está en la base
+        # Aparta la fila y relee sus sesiones: si alguien está entrando ahora mismo, espera a que
+        # termine y también cierra la sesión que acaba de abrir
+        session.refresh(user, with_for_update=True)
     user.password_hash = hash_password(password)
     user.must_change_password = temporary
     # Cierra todas sus sesiones: si la cambió porque alguien más entró, esa persona queda fuera
@@ -85,9 +90,10 @@ def update_user(
     if role is not None:
         user.role = role
     if is_active is not None:
+        if is_active != user.is_active:
+            # Al desactivar Y al activar: si una sesión se coló en el último instante, no revive
+            user.sessions.clear()
         user.is_active = is_active
-        if not is_active:
-            user.sessions.clear()  # que no revivan si algún día se reactiva la cuenta
 
 
 def _require_another_owner(session: Session, user: User) -> None:

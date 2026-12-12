@@ -2,6 +2,7 @@
 
 import datetime as dt
 import hashlib
+import ipaddress
 import secrets
 
 from sqlalchemy import delete, func, select
@@ -31,6 +32,23 @@ def _sha256(text: str) -> str:
 
 
 # ---------- límite de intentos ----------
+def network_of(ip: str) -> str:
+    """A quién se le cuentan los intentos.
+
+    En IPv4 es la dirección. En IPv6 es la red (/64): una sola casa recibe trillones de direcciones,
+    y si se contara cada una bastaría con cambiar de dirección para no llegar nunca al límite.
+    """
+    try:
+        address = ipaddress.ip_address(ip)
+    except ValueError:
+        return ip  # no es una IP (en las pruebas, "testclient")
+    if address.version == 4:
+        return str(address)
+    if address.ipv4_mapped:
+        return str(address.ipv4_mapped)
+    return str(ipaddress.IPv6Network((int(address), 64), strict=False))
+
+
 def _reserve_attempt(session: Session, username_hash: str, ip: str) -> None:
     """Apunta el intento ANTES de comprobar la contraseña y cuenta cuántos van.
 
@@ -65,11 +83,19 @@ def check_credentials(session: Session, username: str, password: str, ip: str) -
     No distingue el motivo: quien llama debe responder siempre el mismo mensaje.
     """
     username_hash = _sha256(normalize_username(username))
+    ip = network_of(ip)
     _reserve_attempt(session, username_hash, ip)
 
     user = find_user(session, username)
     is_valid = verify_password(password, user.password_hash if user else None)
-    if user is None or not is_valid or not user.is_active:
+    if user is None or not is_valid:
+        return None
+
+    # Comprobar la contraseña tarda: en ese rato pudieron cambiarla o desactivar la cuenta. Se vuelve a
+    # leer con FOR UPDATE, que aparta la fila hasta el commit: nadie la cambia mientras se abre la sesión.
+    checked_hash = user.password_hash
+    session.refresh(user, with_for_update=True)
+    if user.password_hash != checked_hash or not user.is_active:
         return None
 
     session.execute(

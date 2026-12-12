@@ -25,7 +25,9 @@ class Settings(BaseSettings):
         hide_input_in_errors=True,
     )
 
-    environment: Literal['development', 'production'] = 'development'
+    # Sin valor por defecto, a propósito: si en el servidor se olvida ponerla, la API no arranca.
+    # Con 'development' por defecto arrancaría insegura (cookie sin HTTPS, /docs públicos) y sin avisar.
+    environment: Literal['development', 'production']
 
     # SecretStr: si alguien imprime la configuración (en un log, en un error), sale "**********"
     # en lugar de la contraseña. Para usarla hay que pedirla a propósito: .get_secret_value()

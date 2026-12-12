@@ -8,9 +8,9 @@ from app.config import Settings
 URL = 'postgresql+psycopg://usuario:secreta@localhost:5433/base'
 
 
-def make(**values: object) -> Settings:
+def make(environment: str = 'development', **values: object) -> Settings:
     # _env_file=None: ignora backend/.env para que la prueba solo use lo que le damos
-    return Settings(_env_file=None, database_url=URL, **values)  # type: ignore[arg-type]
+    return Settings(_env_file=None, database_url=URL, environment=environment, **values)  # type: ignore[arg-type]
 
 
 def test_cors_se_parte_por_comas() -> None:

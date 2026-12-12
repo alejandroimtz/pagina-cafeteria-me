@@ -85,4 +85,5 @@ Nunca edites una migración que ya se aplicó en otra computadora o en producci�
 - **Al publicar:** el límite usa la IP del visitante. Detrás de un proxy hay que definir `FORWARDED_ALLOW_IPS`
   con la dirección de ese proxy; si no, todos los visitantes parecerían la misma red.
 - CORS solo acepta los orígenes de `CORS_ORIGINS`. En producción, únicamente `https://`.
+- `ENVIRONMENT` es obligatoria: sin ella la API no arranca (mejor que arrancar insegura sin avisar).
 - En producción (`ENVIRONMENT=production`) la documentación `/api/docs` se apaga.
