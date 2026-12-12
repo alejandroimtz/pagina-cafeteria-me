@@ -1,5 +1,5 @@
-// Modelo de la cartelera del Foro. En el sprint 5 estos datos vendrán del panel de administración,
-// así que esta forma es también el "contrato" que deberá devolver la API.
+// Modelo de la cartelera del Foro: es el "contrato" de GET /api/branches/foro/showings
+// (backend/app/schemas/cartelera.py). Si cambia aquí, cambia allá.
 
 /**
  * Precio de entrada. Unión discriminada: el campo `kind` dice cuál de las tres formas es,

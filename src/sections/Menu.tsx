@@ -1,7 +1,7 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { Tag } from '../components/ui/Tag'
-import { menu } from '../data/menu'
+import { useContent } from '../context/content'
 import { formatPrice } from '../lib/format'
 import { buildWhatsAppUrl } from '../lib/whatsapp'
 import type { MenuGroup, MenuItem } from '../types/menu'
@@ -17,12 +17,14 @@ interface MenuProps {
 }
 
 /**
- * Menú con pestañas. Lo usan las dos casas con los MISMOS datos (data/menu.ts):
+ * Menú con pestañas. Lo usan las dos casas con los MISMOS datos (useContent):
  * si cambia un precio, cambia en las dos páginas.
  */
 export function Menu({ eyebrow, title, intro, orderBranch, band = true }: MenuProps) {
-  // Qué pestaña está activa (empieza en la primera: bebidas calientes)
-  const [activeId, setActiveId] = useState(menu[0].id)
+  const { menu } = useContent()
+  // Qué pestaña eligió la persona. Si esa categoría ya no existe en los datos nuevos, la primera.
+  const [selectedId, setSelectedId] = useState(menu[0].id)
+  const activeId = menu.some((category) => category.id === selectedId) ? selectedId : menu[0].id
 
   // Referencias a los botones de pestaña, para mover el foco con las flechas.
   // useRef es como guardar un FocusNode en Flutter: no provoca redibujado.
@@ -45,7 +47,7 @@ export function Menu({ eyebrow, title, intro, orderBranch, band = true }: MenuPr
     if (nextIndex === undefined) return // otra tecla: no hacemos nada
 
     event.preventDefault()
-    setActiveId(menu[nextIndex].id)
+    setSelectedId(menu[nextIndex].id)
     tabRefs.current[nextIndex]?.focus()
   }
 
@@ -78,7 +80,7 @@ export function Menu({ eyebrow, title, intro, orderBranch, band = true }: MenuPr
                 aria-controls={`panel-${category.id}`}
                 // Solo la pestaña activa entra en el recorrido de Tab; las demás, con flechas
                 tabIndex={isActive ? 0 : -1}
-                onClick={() => setActiveId(category.id)}
+                onClick={() => setSelectedId(category.id)}
                 className={`min-h-11 shrink-0 rounded-full border-2 px-5 font-medium whitespace-nowrap transition-colors ${
                   isActive
                     ? 'border-strong bg-strong text-on-strong'
@@ -161,7 +163,7 @@ function MenuItemRow({ item, groupTitle, orderBranch }: MenuItemRowProps) {
       <div className="flex items-center gap-3">
         <div className="flex-1">
           {item.description && <p className="mt-1 text-sm leading-relaxed">{item.description}</p>}
-          {item.tags && (
+          {item.tags && item.tags.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-2">
               {item.tags.map((tag) => (
                 <Tag key={tag} id={tag} />

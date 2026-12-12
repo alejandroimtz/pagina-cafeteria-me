@@ -22,7 +22,7 @@ function buildCsp(scriptHashes: string[]): string {
     "style-src 'self'", // el CSS de Tailwind es un archivo propio; no usamos style=""
     "img-src 'self' data:", // data: = la textura de papel del fondo (SVG en el CSS)
     "font-src 'self'", // Fraunces y DM Sans se sirven desde nuestro dominio (fontsource)
-    "connect-src 'self'", // la página no hace peticiones fetch a otros dominios
+    "connect-src 'self'", // fetch solo a nuestro dominio: la API vive en /api
     'frame-src https://www.google.com', // único externo: el mapa de Google embebido
     "object-src 'none'", // nada de <object>/<embed> (Flash y similares)
     "base-uri 'self'", // impide que un <base> inyectado cambie a dónde apuntan los enlaces

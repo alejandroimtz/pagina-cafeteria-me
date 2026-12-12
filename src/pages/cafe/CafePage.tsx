@@ -2,8 +2,8 @@ import { Footer } from '../../components/layout/Footer'
 import { Header } from '../../components/layout/Header'
 import { SkipLink } from '../../components/layout/SkipLink'
 import { StructuredData } from '../../components/seo/StructuredData'
+import { useContent } from '../../context/content'
 import { business } from '../../data/business'
-import { cafeGallery } from '../../data/gallery'
 import { buildStructuredData } from '../../lib/structuredData'
 import { About } from '../../sections/About'
 import { Contact } from '../../sections/Contact'
@@ -12,11 +12,12 @@ import { Hero } from '../../sections/Hero'
 import { Location } from '../../sections/Location'
 import { Menu } from '../../sections/Menu'
 
-// Se calcula UNA vez al cargar el módulo: los datos del negocio no cambian mientras la página está abierta
-const structuredData = buildStructuredData(business, import.meta.env.VITE_SITE_URL)
-
 /** Página principal: Mientras Espero, café galería (index.html) */
 export function CafePage() {
+  const { branches, gallery } = useContent()
+  // Datos para Google: los de la marca (fijos) con las casas al día (horarios de la API)
+  const structuredData = buildStructuredData({ ...business, branches }, import.meta.env.VITE_SITE_URL)
+
   return (
     <>
       <StructuredData data={structuredData} />
@@ -32,7 +33,7 @@ export function CafePage() {
         />
         <About />
         <Gallery
-          gallery={cafeGallery}
+          gallery={gallery}
           eyebrow="Sala III · Galería"
           title="Recorre el lugar"
           intro="Un vistazo a nuestra sucursal Reforma: sus salas, obras y mesas."

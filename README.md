@@ -23,8 +23,9 @@ Sitio web de **Mientras Espero**, un café galería con dos sucursales en el Cen
 | Fuentes | Fraunces y DM Sans, servidas desde el propio sitio con [Fontsource](https://fontsource.org) |
 | Imágenes | [sharp](https://sharp.pixelplumbing.com): convierte las fotos a WebP en varios tamaños |
 | Revisión de código | [oxlint](https://oxc.rs) |
+| Backend | [FastAPI](https://fastapi.tiangolo.com) + PostgreSQL, en [`backend/`](backend/README.md) |
 
-No tiene backend: es un sitio estático. Los pedidos se hacen por WhatsApp.
+El sitio pide a la API la cartelera, el menú, los horarios y las fotos. Los pedidos se hacen por WhatsApp.
 
 ## Cómo correrlo
 
@@ -34,6 +35,12 @@ No tiene backend: es un sitio estático. Los pedidos se hacen por WhatsApp.
 npm install
 npm run dev        # servidor de desarrollo en http://localhost:5173
 ```
+
+Para ver la cartelera y los datos de la base, enciende también la API en otra terminal
+(pasos en [`backend/README.md`](backend/README.md)). Vite le reenvía todo lo que empiece con `/api`.
+
+**Si la API no responde**, el menú, los horarios y la galería usan los datos que trae el propio sitio.
+La cartelera muestra un aviso, porque una función vieja o inventada sería peor que ninguna.
 
 | Comando | Qué hace |
 |---|---|
@@ -56,7 +63,11 @@ Toda variable que empieza con `VITE_` termina **visible en el navegador**. Aquí
 
 ## Cómo cambiar el contenido
 
-Los textos y datos están **separados del diseño**, en `src/data/`. Para cambiar algo no hace falta tocar componentes:
+Los textos y datos están **separados del diseño**, en `src/data/`. Para cambiar algo no hace falta tocar componentes.
+
+> El menú, las casas y la galería de `src/data/` son la carga inicial de la base y el **respaldo** del sitio.
+> Con la API encendida manda lo que diga la base; el panel para editarla llegará en el sprint 5.
+
 
 | Quiero cambiar… | Archivo |
 |---|---|
@@ -91,10 +102,12 @@ src/
 ├── data/          El contenido: menú, sucursales, galería, nosotros
 ├── types/         La "forma" de esos datos (interfaces de TypeScript)
 ├── lib/           Funciones puras: precios, horarios, enlaces de WhatsApp y Maps, imágenes
-├── hooks/         useCurrentTime (actualiza el estado "abierto ahora" cada minuto)
+├── context/       ContentProvider: pide el contenido a la API y lo reparte a toda la página
+├── hooks/         useCurrentTime (actualiza el estado "abierto ahora" cada minuto), useCartelera, useTheme
 ├── config/        Configuración compartida con vite.config.ts (tamaños de imagen)
 └── styles/        Tema de Tailwind: colores, fuentes, sombras y animaciones
-scripts/           optimize-images.mjs
+backend/           API (FastAPI), modelos, migraciones y pruebas
+scripts/           optimize-images.mjs, check-contrast.mjs, export-seed.mjs
 security-headers.ts  Cabeceras HTTP de seguridad
 vite.config.ts       Plugins propios: robots.txt, sitemap.xml, preload de la foto principal y _headers
 ```

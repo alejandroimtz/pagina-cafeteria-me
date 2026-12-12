@@ -86,7 +86,7 @@ function branchNode(branch: Branch, business: Business, siteUrl: string) {
     },
     hasMap: branch.mapsUrl,
     openingHoursSpecification: openingHours(branch.hours.schedule),
-    sameAs: [branch.instagram, branch.facebook],
+    sameAs: [branch.instagram, branch.facebook].filter((url) => url !== null),
     parentOrganization: { '@id': ids.organization(siteUrl) },
   }
 }

@@ -1,15 +1,13 @@
 import { ButtonLink } from '../../components/ui/ButtonLink'
 import { PAGES } from '../../config/site'
-import { getBranch } from '../../data/business'
-
-const foro = getBranch('foro')
-
-// El número grande del póster es el número de la calle: "Dr. Ricardo Cacho Jiménez 109" → "109".
-// Sale de los datos (única fuente de verdad), no se escribe a mano.
-const streetNumber = foro.address.street.match(/(\d+)\s*$/)?.[1] ?? ''
+import { useBranch } from '../../context/content'
 
 /** Inicio del Foro con estilo de póster de festival de cine (dirección C). */
 export function ForoHero() {
+  // El número grande del póster es el número de la calle: "Dr. Ricardo Cacho Jiménez 109" → "109".
+  // Sale de los datos (única fuente de verdad), no se escribe a mano.
+  const streetNumber = useBranch('foro').address.street.match(/(\d+)\s*$/)?.[1] ?? ''
+
   return (
     <section id="inicio" aria-labelledby="inicio-titulo" className="relative overflow-hidden">
       <div className="relative mx-auto max-w-6xl px-5 pt-12 pb-16 md:px-8 md:pt-20 md:pb-24">

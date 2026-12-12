@@ -1,5 +1,5 @@
 import { SectionHeading } from '../components/ui/SectionHeading'
-import { getBranch } from '../data/business'
+import { useBranch } from '../context/content'
 import type { GalleryData } from '../data/gallery'
 import { imageSrcSet, imageUrl } from '../lib/images'
 
@@ -23,7 +23,7 @@ const SIZES = {
 
 /** Galería de fotos de una sucursal. La usan la cafetería y el Foro con datos distintos. */
 export function Gallery({ gallery, eyebrow, title, intro, featured = false, band = true }: GalleryProps) {
-  const branch = getBranch(gallery.branchId)
+  const branch = useBranch(gallery.branchId)
 
   return (
     <section
@@ -35,15 +35,17 @@ export function Gallery({ gallery, eyebrow, title, intro, featured = false, band
         <SectionHeading eyebrow={eyebrow} title={title} id="galeria-titulo">
           <p>
             {intro}{' '}
-            <a
-              href={branch.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-accent underline underline-offset-4 hover:text-heading"
-            >
-              Más fotos en Instagram
-              <span className="sr-only"> (se abre en una pestaña nueva)</span>
-            </a>
+            {branch.instagram && (
+              <a
+                href={branch.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-accent underline underline-offset-4 hover:text-heading"
+              >
+                Más fotos en Instagram
+                <span className="sr-only"> (se abre en una pestaña nueva)</span>
+              </a>
+            )}
           </p>
         </SectionHeading>
 
