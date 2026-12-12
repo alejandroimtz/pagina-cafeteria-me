@@ -6,20 +6,18 @@ import { ButtonLink } from '../../components/ui/ButtonLink'
 import { OpenStatus } from '../../components/ui/OpenStatus'
 import { ScheduleList } from '../../components/ui/ScheduleList'
 import { SectionHeading } from '../../components/ui/SectionHeading'
-import { business, getBranch } from '../../data/business'
-import { foroTimeZone } from '../../data/cartelera'
-import { foroGallery } from '../../data/gallery'
+import { useBranch, useContent } from '../../context/content'
+import { business } from '../../data/business'
 import { useCartelera } from '../../hooks/useCartelera'
 import { imageUrl } from '../../lib/images'
 import { directionsUrl, fullAddress } from '../../lib/maps'
 import { buildForoStructuredData } from '../../lib/structuredData'
 import { Gallery } from '../../sections/Gallery'
 import { Menu } from '../../sections/Menu'
-import { Cartelera } from '../../sections/foro/Cartelera'
+import { Cartelera, CarteleraLoading } from '../../sections/foro/Cartelera'
 import { Destacado } from '../../sections/foro/Destacado'
 import { ForoHero } from '../../sections/foro/ForoHero'
 
-const foro = getBranch('foro')
 const siteUrl = import.meta.env.VITE_SITE_URL
 // Foto del sitio → URL completa (imageUrl da "/assets/foto-960-hash.webp"; Google necesita el dominio)
 const absoluteImageUrl = (name: string) => new URL(imageUrl(name, 960), siteUrl).href
@@ -29,13 +27,15 @@ const absoluteImageUrl = (name: string) => new URL(imageUrl(name, 960), siteUrl)
  * su HTML lleva data-brand="foro".
  */
 export function ForoPage() {
+  const { branches, gallery } = useContent()
+  const foro = useBranch('foro')
   // La página calcula la cartelera una vez y reparte: la destacada a su panel, el resto a la lista
-  const { today, upcoming, featured, rest } = useCartelera()
+  const { status, today, upcoming, featured, rest } = useCartelera()
   // Datos para Google: la sucursal y sus funciones (las de EJEMPLO se descartan adentro)
-  const structuredData = buildForoStructuredData(business, {
+  const structuredData = buildForoStructuredData({ ...business, branches }, {
     siteUrl,
     venue: foro,
-    timeZone: foroTimeZone,
+    timeZone: foro.hours.timeZone,
     showings: upcoming,
     imageUrlFor: absoluteImageUrl,
   })
@@ -49,9 +49,20 @@ export function ForoPage() {
         {/* Bandas: inicio (page) → destacada (pantalla oscura) → cartelera (franja) → menú (page)
             → galería (franja) → visítanos (page) */}
         <ForoHero />
-        {/* && : si no hay destacada (null), no se pinta nada */}
-        {featured && <Destacado showing={featured} today={today} />}
-        <Cartelera showings={rest} today={today} hasFeatured={featured !== null} />
+        {status === 'loading' ? (
+          <CarteleraLoading />
+        ) : (
+          <>
+            {/* && : si no hay destacada (null), no se pinta nada */}
+            {featured && <Destacado showing={featured} today={today} />}
+            <Cartelera
+              failed={status === 'error'}
+              showings={rest}
+              today={today}
+              hasFeatured={featured !== null}
+            />
+          </>
+        )}
         {/* El MISMO menú que Reforma (mismos datos); cambian los textos y el mensaje de WhatsApp */}
         <Menu
           eyebrow="Dulcería · El menú"
@@ -61,7 +72,7 @@ export function ForoPage() {
           band={false}
         />
         <Gallery
-          gallery={foroGallery}
+          gallery={gallery}
           eyebrow="Fotogramas"
           title="El foro por dentro"
           intro="Carteles, el patio y la biblioteca de nuestro Foro&Café."

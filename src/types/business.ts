@@ -36,8 +36,8 @@ export interface Branch {
   mapsUrl: string
   geo: { latitude: number; longitude: number }
   hours: OpeningHours
-  instagram: string
-  facebook: string
+  instagram: string | null // null = esa casa no tiene cuenta
+  facebook: string | null
 }
 
 // Lo que COMPARTE toda la marca

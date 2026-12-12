@@ -1,6 +1,7 @@
 import { ButtonLink } from '../components/ui/ButtonLink'
 import { LogoMark } from '../components/ui/LogoMark'
 import { ChatIcon, FacebookIcon, InstagramIcon } from '../components/ui/SocialIcons'
+import { useContent } from '../context/content'
 import { business } from '../data/business'
 import { buildWhatsAppUrl, QUICK_MESSAGES } from '../lib/whatsapp'
 
@@ -14,6 +15,8 @@ const socialLink =
   'inline-flex min-h-11 items-center gap-3 rounded-full pr-4 underline-offset-4 transition-colors hover:text-on-inverse-muted hover:underline'
 
 export function Contact() {
+  const { branches } = useContent()
+
   return (
     <section
       id="contacto"
@@ -82,26 +85,30 @@ export function Contact() {
         <div>
           <h3 className="font-display text-2xl font-semibold text-on-inverse">Síguenos</h3>
           <ul className="mt-6 space-y-8">
-            {business.branches.map((branch) => (
+            {branches.map((branch) => (
               <li key={branch.id}>
                 <p className="text-xs font-medium tracking-[0.2em] text-on-inverse-muted uppercase">
                   Sucursal {branch.name}
                 </p>
                 <ul className="mt-2 space-y-1">
-                  <li>
-                    <a href={branch.instagram} target="_blank" rel="noopener noreferrer" className={socialLink}>
-                      <InstagramIcon className="size-6" />
-                      {instagramHandle(branch.instagram)}
-                      <span className="sr-only"> en Instagram (se abre en una pestaña nueva)</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a href={branch.facebook} target="_blank" rel="noopener noreferrer" className={socialLink}>
-                      <FacebookIcon className="size-6" />
-                      Facebook
-                      <span className="sr-only"> de {branch.mapsName} (se abre en una pestaña nueva)</span>
-                    </a>
-                  </li>
+                  {branch.instagram && (
+                    <li>
+                      <a href={branch.instagram} target="_blank" rel="noopener noreferrer" className={socialLink}>
+                        <InstagramIcon className="size-6" />
+                        {instagramHandle(branch.instagram)}
+                        <span className="sr-only"> en Instagram (se abre en una pestaña nueva)</span>
+                      </a>
+                    </li>
+                  )}
+                  {branch.facebook && (
+                    <li>
+                      <a href={branch.facebook} target="_blank" rel="noopener noreferrer" className={socialLink}>
+                        <FacebookIcon className="size-6" />
+                        Facebook
+                        <span className="sr-only"> de {branch.mapsName} (se abre en una pestaña nueva)</span>
+                      </a>
+                    </li>
+                  )}
                 </ul>
               </li>
             ))}

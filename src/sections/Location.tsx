@@ -4,7 +4,7 @@ import { OpenStatus } from '../components/ui/OpenStatus'
 import { ScheduleList } from '../components/ui/ScheduleList'
 import { SectionHeading } from '../components/ui/SectionHeading'
 import { FacebookIcon, InstagramIcon } from '../components/ui/SocialIcons'
-import { business } from '../data/business'
+import { useContent } from '../context/content'
 import { directionsUrl, embedUrl } from '../lib/maps'
 import type { Branch } from '../types/business'
 import type { ReactNode } from 'react'
@@ -24,6 +24,8 @@ function SocialIconLink({ href, label, children }: { href: string; label: string
 }
 
 export function Location() {
+  const { branches } = useContent()
+
   return (
     <section id="ubicacion" aria-labelledby="ubicacion-titulo" className="py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-5 md:px-8">
@@ -32,7 +34,7 @@ export function Location() {
         </SectionHeading>
 
         <div className="mt-10 grid gap-8 md:grid-cols-2 md:gap-10">
-          {business.branches.map((branch) => (
+          {branches.map((branch) => (
             <BranchCard key={branch.id} branch={branch} />
           ))}
         </div>
@@ -81,12 +83,16 @@ function BranchCard({ branch }: { branch: Branch }) {
           Cómo llegar<span className="sr-only"> a {branch.mapsName}</span>
         </ButtonLink>
         {/* Botones de solo ícono: el nombre accesible va en aria-label */}
-        <SocialIconLink href={branch.instagram} label={`Instagram de ${branch.mapsName}`}>
-          <InstagramIcon className="size-5" />
-        </SocialIconLink>
-        <SocialIconLink href={branch.facebook} label={`Facebook de ${branch.mapsName}`}>
-          <FacebookIcon className="size-5" />
-        </SocialIconLink>
+        {branch.instagram && (
+          <SocialIconLink href={branch.instagram} label={`Instagram de ${branch.mapsName}`}>
+            <InstagramIcon className="size-5" />
+          </SocialIconLink>
+        )}
+        {branch.facebook && (
+          <SocialIconLink href={branch.facebook} label={`Facebook de ${branch.mapsName}`}>
+            <FacebookIcon className="size-5" />
+          </SocialIconLink>
+        )}
       </div>
 
       {/* mt-auto empuja el mapa al fondo: las dos tarjetas quedan alineadas */}

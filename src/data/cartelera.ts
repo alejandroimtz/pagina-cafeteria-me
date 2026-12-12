@@ -6,7 +6,8 @@ export const foroTimeZone = getBranch('foro').hours.timeZone
 
 // ⚠️ DATOS DE EJEMPLO (isSample: true). Se muestran con la etiqueta EJEMPLO y un aviso.
 // Las fechas se calculan desde HOY para que la demostración nunca quede vacía.
-// En el sprint 5 esta lista se reemplaza por los datos del panel de administración.
+// El sitio YA NO usa este archivo: lee la cartelera de la API. Solo lo lee `npm run seed:export`,
+// para llenar la base de desarrollo. Por eso los ejemplos ya no viajan en el JavaScript publicado.
 const today = todayIn(new Date(), foroTimeZone)
 
 export const showings: Showing[] = [

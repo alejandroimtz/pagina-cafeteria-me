@@ -1,7 +1,7 @@
 import type { Branch, Business } from '../types/business'
 
-// ÚNICA fuente de verdad de los datos del negocio.
-// Si algo cambia (teléfono, horario...), se edita SOLO aquí.
+// Datos de la marca (teléfono, lema...) y RESPALDO de las casas: la página arranca con estos y
+// los reemplaza con los de la API (context/ContentProvider.tsx). Si la API falla, se quedan estos.
 
 const TIME_ZONE = 'America/Mexico_City' // Puebla usa la hora del centro (sin horario de verano desde 2022)
 

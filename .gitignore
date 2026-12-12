@@ -19,6 +19,13 @@ dist-ssr
 !.env.development
 !.env.production
 
+# Python (backend/): entorno virtual y archivos que se generan solos
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
 # Fotos sin optimizar
 fotos-originales/
 

@@ -10,6 +10,11 @@ const imageUrls = import.meta.glob<string>('../assets/images/*.webp', {
   import: 'default',
 })
 
+/** ¿Existe esta imagen en el sitio? Para nombres que llegan de la API y no de nuestro código. */
+export function hasImage(name: string): boolean {
+  return IMAGE_WIDTHS.every((width) => `../assets/images/${name}-${width}.webp` in imageUrls)
+}
+
 /** URL final (con hash) de una imagen generada por `npm run images`. */
 export function imageUrl(name: string, width: ImageWidth): string {
   const url = imageUrls[`../assets/images/${name}-${width}.webp`]

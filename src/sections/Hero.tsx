@@ -1,12 +1,13 @@
 import { ButtonLink } from '../components/ui/ButtonLink'
 import { HERO_IMAGE } from '../config/images'
-import { business, getBranch } from '../data/business'
+import { useBranch } from '../context/content'
+import { business } from '../data/business'
 import { imageSrcSet, imageUrl } from '../lib/images'
 import { buildWhatsAppUrl, ORDER_MESSAGE } from '../lib/whatsapp'
 
-const photoBranch = getBranch('reforma') // la foto es de la sucursal Reforma
-
 export function Hero() {
+  const photoBranch = useBranch('reforma') // la foto es de la sucursal Reforma
+
   return (
     <section id="inicio" aria-labelledby="inicio-titulo">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-12 md:grid-cols-[1.1fr_1fr] md:gap-16 md:px-8 md:py-20">
